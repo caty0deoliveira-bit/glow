@@ -362,7 +362,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.7.1';
+const VER='1.8';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -445,11 +445,22 @@ async function canjear(cod){
   toast(S.vence?`¡Te damos la bienvenida! Tienes Glow Esencial gratis hasta el ${fecha(S.vence)}`:'¡Te damos la bienvenida a Glow!');
  }catch(e){toast('No pudimos activar tu invitación. Vuelve a abrir el enlace en un momento.')}}
 const OPS=[['general','Glow en general'],['cuestionario','El cuestionario'],['rutina','La rutina y los productos'],['asistente','El asistente']];
+/* Perfil básico que acompaña a la opinión (visible y desmarcable). Nunca etapa hormonal, salud ni fotos. */
+function perfilOpinion(){
+ const o=id=>{try{return one(id)}catch(e){return null}};
+ const e=+S.a.edad,edad=!e?null:e<25?'Menos de 25':e<35?'25-34':e<45?'35-44':e<55?'45-54':e<65?'55-64':'65 o más';
+ let piel=null;try{if(Object.keys(S.a).length)piel=plan().A.map(x=>x.L).join('')}catch(err){}
+ const p={sexo:o('sexo'),edad,pais:o('pais'),piel,plan:S.plan,prueba:!!S.inv,pasos:o('pasos'),presupuesto:o('pres')};
+ if(S.contacto){p.email=S.contacto;if(S.contactoNombre)p.nombre=S.contactoNombre}
+ Object.keys(p).forEach(k=>{if(p[k]==null||p[k]==='')delete p[k]});
+ const txt=[p.nombre,p.sexo,p.edad&&p.edad+' años',p.pais,p.piel&&'piel '+p.piel,p.email].filter(Boolean).join(' · ');
+ return{p,txt}}
 function opinionSheet(){
  const o=S.op||(S.op={});
  sheet(`<h2>Tu opinión para Caty</h2><p>Puntúa de 1 a 5 y cuéntale qué mejorarías. No escribas datos de salud.</p>
 ${OPS.map(([k,l])=>`<div class="oprow"><span>${l}</span><div class="opstars" role="group" aria-label="${l}">${[1,2,3,4,5].map(n=>`<button aria-pressed="${o[k]===n}" data-act="rate" data-arg="${k}:${n}" aria-label="${n} de 5">${n}</button>`).join('')}</div></div>`).join('')}
 <textarea id="opTxt" class="field glass" rows="4" maxlength="2000" placeholder="¿Qué te gustó? ¿Qué cambiarías? ¿Algo no funcionó?" style="margin:12px 0 14px;width:100%;box-sizing:border-box">${esc(o.texto||'')}</textarea>
+${(()=>{const pf=perfilOpinion();return pf.txt?`<label class="chk"><input type="checkbox" id="opPerfil" checked><span>Enviar también mi perfil básico para que Caty entienda mejor mi opinión: <b>${esc(pf.txt)}</b>.</span></label>`:''})()}
 <div class="stack"><button class="btn" data-act="sendop">Enviar a Caty</button><button class="btn ghost" data-act="close">Ahora no</button></div>`)}
 function invCard(){return S.inv?`<section class="card glass"><h2>Estás probando Glow</h2><p class="fine" style="margin-bottom:14px">${paid()&&S.vence?`Tienes Glow Esencial gratis hasta el ${fecha(S.vence)}. `:''}Caty quiere saber qué te parece: qué te gusta, qué cambiarías y cómo te funciona el asistente (te escribe 2 días después de ver tu rutina).</p><button class="btn" data-act="opinion">${S.opEnviada?'Enviar otra opinión':'Dar mi opinión'}</button></section>`:''}
 async function esperarPago(k){
@@ -978,9 +989,9 @@ const ACT={
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Escribe un email válido');return}
   if(!ok){toast('Marca la casilla para aceptar');return}
   if(!navigator.onLine){toast('Sin conexión. Inténtalo de nuevo cuando tengas internet.');return}
-  try{await rpc('guardar_contacto',{p_email:em,p_nombre:nom,p_texto:CONSENT_TXT,p_paso:S.pasoMax||'inicio'});S.contacto=em.toLowerCase();save();render(true);toast('¡Listo! Caty te escribirá pronto');track('contacto')}
+  try{await rpc('guardar_contacto',{p_email:em,p_nombre:nom,p_texto:CONSENT_TXT,p_paso:S.pasoMax||'inicio'});S.contacto=em.toLowerCase();S.contactoNombre=nom||null;save();render(true);toast('¡Listo! Caty te escribirá pronto');track('contacto')}
   catch(e){toast('No se pudo guardar. Inténtalo de nuevo.')}},
- async contactobaja(){try{await rpc('borrar_contacto');S.contacto=null;save();render(true);toast('Ya no recibirás emails');track('contacto_baja')}catch(e){toast('No se pudo. Inténtalo de nuevo.')}},
+ async contactobaja(){try{await rpc('borrar_contacto');S.contacto=null;S.contactoNombre=null;save();render(true);toast('Ya no recibirás emails');track('contacto_baja')}catch(e){toast('No se pudo. Inténtalo de nuevo.')}},
  buy(k){
   if(tester()){toast('Durante tu prueba no tienes que pagar nada.');return}
   if(!navigator.onLine){toast('Necesitas conexión a internet para pagar.');return}
@@ -996,7 +1007,7 @@ const ACT={
   if(!o.texto&&!OPS.some(([k])=>o[k])){toast('Puntúa algo o escribe tu opinión.');return}
   if(!navigator.onLine){toast('Necesitas conexión para enviarla. Se guarda para luego.');S.op=o;save();return}
   try{const s=await sesion(true);
-   const r=await fetch(SB_URL+'/rest/v1/opiniones',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+s.at,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({general:o.general||null,cuestionario:o.cuestionario||null,rutina:o.rutina||null,asistente:o.asistente||null,texto:o.texto||null,plan:S.plan,version:'1.2'})});
+   const r=await fetch(SB_URL+'/rest/v1/opiniones',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+s.at,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({general:o.general||null,cuestionario:o.cuestionario||null,rutina:o.rutina||null,asistente:o.asistente||null,texto:o.texto||null,plan:S.plan,version:VER,perfil:(document.getElementById('opPerfil')||{}).checked?perfilOpinion().p:null})});
    if(!r.ok)throw new Error(r.status);
    S.op={};S.opEnviada=true;save();closeSheet();render(true);toast('¡Gracias! Caty leerá tu opinión.');track('opinion_enviada');
   }catch(e){toast('No pudimos enviarla. Inténtalo de nuevo en un momento.')}},

@@ -278,13 +278,28 @@ async function vUso(){
 }
 
 /* ---------- Opiniones ---------- */
+let opFiltro=localStorage.getItem('glow.admin.opf')||'todas';
 async function vOps(){
   const v=$('#vista');v.innerHTML='<p class="fine">Cargando…</p>';
-  let ops;try{ops=await api('opiniones?select=creado,general,cuestionario,rutina,asistente,texto,plan&order=creado.desc&limit=500')}catch(e){v.innerHTML=`<p class="fine">${esc(e.message)}</p>`;return}
-  const avg=k=>{const x=ops.map(o=>o[k]).filter(Boolean);return x.length?(x.reduce((a,b)=>a+b,0)/x.length).toFixed(1).replace('.',','):'—'};
+  let all;try{all=await api('opiniones?select=creado,general,cuestionario,rutina,asistente,texto,plan,perfil&order=creado.desc&limit=500')}catch(e){v.innerHTML=`<p class="fine">${esc(e.message)}</p>`;return}
+  const sx=o=>(o.perfil&&o.perfil.sexo)||'';
+  const F={todas:['Todas',()=>true],mujer:['Mujeres',o=>sx(o)==='Mujer'],hombre:['Hombres',o=>sx(o)==='Hombre'],sin:['Sin perfil',o=>!o.perfil]};
+  if(!F[opFiltro])opFiltro='todas';
+  const ops=all.filter(F[opFiltro][1]);
+  const avg=(k,l=ops)=>{const x=l.map(o=>o[k]).filter(Boolean);return x.length?(x.reduce((a,b)=>a+b,0)/x.length).toFixed(1).replace('.',','):'—'};
   const st=n=>n?'★'.repeat(n)+'☆'.repeat(5-n):'—';
-  v.innerHTML=`<div class="kpis">${[['general','Glow en general'],['cuestionario','Cuestionario'],['rutina','Rutina y productos'],['asistente','Asistente']].map(([k,l])=>`<div class="kpi"><b>${avg(k)}</b><small>${l} (media de 5)</small></div>`).join('')}<div class="kpi"><b>${ops.length}</b><small>opiniones</small></div></div>
-   <section class="card">${ops.length?`<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>General</th><th>Asistente</th><th>Comentario</th></tr></thead><tbody>${ops.map(o=>`<tr><td>${fFecha(o.creado)}</td><td class="stars" aria-label="${o.general||0} de 5">${st(o.general)}</td><td class="stars" aria-label="${o.asistente||0} de 5">${st(o.asistente)}</td><td>${esc(o.texto||'')}<div class="fine">Cuestionario ${o.cuestionario||'—'} · Rutina ${o.rutina||'—'}</div></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Todavía no hay opiniones.</p>'}</section>`;
+  const planTxt=p=>p.prueba?'Invitación':p.plan==='caty'?'Glow con Caty':p.plan==='esencial'?'Glow Esencial':'Gratis';
+  const quien=o=>{const p=o.perfil;if(!p)return'<span class="fine">Sin perfil</span>';
+    const l1=[p.nombre,p.sexo,p.edad&&p.edad+' años'].filter(Boolean).map(esc).join(' · ');
+    const l2=[p.pais,p.piel&&'Piel '+p.piel,planTxt(p)].filter(Boolean).map(esc).join(' · ');
+    const l3=[p.pasos&&'Pasos: '+p.pasos,p.presupuesto&&'Presupuesto: '+p.presupuesto].filter(Boolean).map(esc).join(' · ');
+    return`<b>${l1||'—'}</b><div class="fine">${l2}</div>${l3?`<div class="fine">${l3}</div>`:''}${p.email?`<div class="fine">${esc(p.email)}</div>`:''}`};
+  const porSexo=['Mujer','Hombre'].map(x=>{const l=all.filter(o=>sx(o)===x);return`<div class="kpi"><b>${avg('general',l)}</b><small>${x==='Mujer'?'Mujeres':'Hombres'}: media general (${l.length})</small></div>`}).join('');
+  v.innerHTML=`<div class="kpis">${[['general','Glow en general'],['cuestionario','Cuestionario'],['rutina','Rutina y productos'],['asistente','Asistente']].map(([k,l])=>`<div class="kpi"><b>${avg(k)}</b><small>${l} (media de 5)</small></div>`).join('')}<div class="kpi"><b>${ops.length}</b><small>opiniones</small></div>${porSexo}</div>
+   <section class="card"><div class="row" style="margin-bottom:12px;flex-wrap:wrap">${Object.entries(F).map(([id,[t,fn]])=>`<button class="btn ${id===opFiltro?'':'ghost'} sm" data-of="${id}">${t} (${all.filter(fn).length})</button>`).join('')}</div>
+   ${ops.length?`<div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Quién</th><th>General</th><th>Asistente</th><th>Comentario</th></tr></thead><tbody>${ops.map(o=>`<tr><td>${fFecha(o.creado)}</td><td>${quien(o)}</td><td class="stars" aria-label="${o.general||0} de 5">${st(o.general)}</td><td class="stars" aria-label="${o.asistente||0} de 5">${st(o.asistente)}</td><td>${esc(o.texto||'')}<div class="fine">Cuestionario ${o.cuestionario||'—'} · Rutina ${o.rutina||'—'}</div></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Todavía no hay opiniones en este grupo.</p>'}
+   <p class="fine" style="margin-top:10px">Las opiniones enviadas antes del 30 de noviembre no tienen perfil. Cada persona puede desmarcar el perfil al enviar su opinión.</p></section>`;
+  v.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{opFiltro=b.dataset.of;localStorage.setItem('glow.admin.opf',opFiltro);vOps()});
 }
 
 /* ---------- Invitaciones ---------- */

@@ -229,7 +229,13 @@
     "En un mes",
     "En unos 3 meses",
     "En 6 meses o más, sin prisa"
-   ]
+   ],
+   "solo_si": {
+    "sexo": [
+     "Mujer",
+     "Prefiero no decirlo"
+    ]
+   }
   },
   {
    "id": "enf",
@@ -375,7 +381,13 @@
    "k": "text",
    "t": "¿Qué productos concretos usas?",
    "h": "Así podemos detectar duplicados o mezclas que irritan.",
-   "ph": "Marca y nombre, uno por línea (opcional)"
+   "ph": "Marca y nombre, uno por línea (opcional)",
+   "solo_si": {
+    "sexo": [
+     "Mujer",
+     "Prefiero no decirlo"
+    ]
+   }
   },
   {
    "id": "vida",
@@ -444,7 +456,13 @@
     "Farmacia y dermocosmética",
     "Alta gama",
     "Natural o clean"
-   ]
+   ],
+   "solo_si": {
+    "sexo": [
+     "Mujer",
+     "Prefiero no decirlo"
+    ]
+   }
   },
   {
    "id": "pres",
@@ -483,7 +501,13 @@
     "Vegano o cruelty-free",
     "Envase sostenible",
     "Nada en especial"
-   ]
+   ],
+   "solo_si": {
+    "sexo": [
+     "Mujer",
+     "Prefiero no decirlo"
+    ]
+   }
   },
   {
    "id": "fotos",

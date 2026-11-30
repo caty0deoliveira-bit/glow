@@ -162,6 +162,10 @@ res3.push(['Mi piel muestra la tarjeta de opinión',await pg.evaluate(()=>{S.tab
 await pg.click('[data-act="opinion"]');await pg.click('[data-act="rate"][data-arg="general:5"]');await pg.click('[data-act="rate"][data-arg="asistente:4"]');
 await pg.fill('#opTxt','Me encantó el cuestionario');await pg.click('[data-act="sendop"]');await pg.waitForTimeout(800);
 res3.push(['Opinión enviada con puntuaciones y texto',!!opinion&&opinion.general===5&&opinion.asistente===4&&opinion.texto==='Me encantó el cuestionario']);
+res3.push(['Opinión: lleva el perfil básico (sexo, edad, país, tipo de piel)',!!opinion?.perfil&&opinion.perfil.sexo==='Mujer'&&opinion.perfil.edad==='45-54'&&/^[DO][RS][NP][TW]$/.test(opinion.perfil.piel||'')&&!!opinion.perfil.pais]);
+res3.push(['Opinión: el perfil nunca incluye etapa hormonal ni salud',!/Perimenopausia|Menopausia|Rosácea|Isotretino|fase|medic/i.test(JSON.stringify(opinion?.perfil||{}))]);
+opinion=null;await pg.click('[data-act="opinion"]');await pg.click('[data-act="rate"][data-arg="general:4"]');await pg.uncheck('#opPerfil');await pg.click('[data-act="sendop"]');await pg.waitForTimeout(800);
+res3.push(['Opinión: si desmarca el perfil, no se envía',!!opinion&&opinion.general===4&&opinion.perfil===null]);
 res3.push(['Amiga en prueba: sin botones de pago en ninguna pestaña',await pg.evaluate(()=>{for(const t of ['piel','sim','rutina','msgs','aj']){S.tab=t;S.seg='caty';render(true);if(document.querySelector('[data-act="buy"],[data-act="plans"],[data-act="portal"]'))return false}return true})]);
 res3.push(['Invitación caducada: vuelve a bloquear',await pg.evaluate(()=>{S.vence=new Date(Date.now()-1000).toISOString();return !paid()})]);
 for(const [n,o] of res3){console.log((o?'PASA ':'FALLA')+'  '+n);if(!o)fail++}
@@ -227,6 +231,9 @@ await pg.evaluate(()=>{ACT.resetyes()});await pg.waitForTimeout(400);
 res9.push(['«Borrar todos mis datos» también borra en el servidor',borradoServidor]);
 res9.push(['Ejemplo: no pide el email',await pg.evaluate(()=>{loadSample();S.screen='app';S.tab='piel';render(true);return !document.getElementById('ctEmail')})]);
 res9.push(['Legal: enlaces en portada y en planes',await pg.evaluate(()=>{S=fresh();render(true);const a=document.body.innerHTML.includes('legal.html#privacidad');const b=plansHtml().includes('legal.html#condiciones');return a&&b})]);
+res9.push(['Cuestionario de hombres: sin plazo, productos concretos ni preferencias; el de mujeres igual',await pg.evaluate(()=>{const ids=['plazo','prodtxt','cos','extra'];const lab=l=>qq('sexo').o.indexOf(l);
+ const vis=sx=>{S=fresh();S.a.sexo=lab(sx);return Q.filter(q=>visible(q)).map(q=>q.id)};
+ const h=vis('Hombre'),m=vis('Mujer');S=fresh();render(true);return ids.every(i=>!h.includes(i))&&ids.every(i=>m.includes(i))&&h.includes('vida')&&h.includes('afeitado')&&m.length===29&&h.length===25})]);
 res9.push(['Sin Google Fonts ni otros servidores de terceros en la app',await pg.evaluate(()=>!document.querySelector('link[href*="googleapis"],link[href*="gstatic"]'))]);
 const lg=await ctx.newPage();await lg.goto(URL+'legal.html');
 res9.push(['Legal: aviso, privacidad, condiciones y cookies, marcado como borrador',await lg.evaluate(()=>['aviso','privacidad','condiciones','cookies'].every(id=>document.getElementById(id))&&document.body.innerText.includes('Borrador')&&document.body.innerText.includes('Y3968612E'))]);

@@ -128,3 +128,7 @@ A petición de Caty se añadieron limpiadores, sérums de ceramidas y ectoína, 
 - Contactos con consentimiento: tarjeta «¿Quieres que Caty te escriba?» en «Tu piel», tabla `contactos` y pestaña «Contactos» en el panel.
 - «Borrar todos mis datos» llama a `borrar_mis_datos` en el servidor.
 - Fuente Manrope servida desde `assets/fonts` (sin Google Fonts).
+
+### Cambio 30/11/2026: opiniones con perfil y cuestionario de hombres
+- La opinión lleva un perfil básico visible y desmarcable (sin etapa hormonal ni salud). El panel muestra quién la escribe.
+- Para hombres se ocultan `plazo`, `prodtxt`, `cos` y `extra` (`solo_si` sexo Mujer o Prefiero no decirlo). El motor usa entonces solo el presupuesto para elegir productos y el «sin perfume» por piel sensible.
