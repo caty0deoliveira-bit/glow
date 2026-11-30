@@ -76,3 +76,6 @@ revoke execute on function public.guardar_contacto(text, text, text, text), publ
 grant execute on function public.guardar_contacto(text, text, text, text), public.contacto_paso(text), public.mi_contacto(),
   public.borrar_contacto(), public.borrar_mis_datos(), public.lista_contactos() to authenticated;
 
+
+-- Limpieza aprobada por Caty (30/11/2026): el contador anónimo de uso se guarda como máximo 2 años.
+select cron.schedule('glow-limpieza-uso', '17 4 * * *', $$delete from public.eventos_uso where creado < now() - interval '2 years'$$);

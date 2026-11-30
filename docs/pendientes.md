@@ -64,9 +64,9 @@
 - [x] Manrope servida desde la app (sin Google Fonts).
 - [x] «Borrar todos mis datos» también borra en el servidor (email, mensajes, perfil, avisos). La suscripción se conserva por obligación legal.
 - [x] Contactos con consentimiento (pedido por Caty): email y nombre opcional en «Tu piel», hasta qué paso llegó, baja en Ajustes. Panel: pestaña «Contactos» con filtros, copiar emails y CSV. Migración `004_contactos_borrado.sql` aplicada.
-- [ ] Caty: domicilio profesional para el aviso legal (no quiere publicar el de su casa). Ahora pone «Madrid (España)».
-- [ ] Caty: ¿está colegiada como farmacéutica? Si lo está, el aviso legal debe indicar colegio y número.
-- [ ] Caty: aprobar una limpieza automática del contador de uso a los 2 años (la privacidad lo promete; ahora no hay tarea que lo borre).
+- [x] Domicilio en el aviso legal: «Calle Valeria, 28007 Madrid» sin número ni piso, por decisión de Caty (30/11). Que la abogada confirme si basta; alternativa: domiciliación profesional.
+- [x] Caty no está colegiada (30/11): el aviso legal no lleva colegio ni número.
+- [x] Limpieza automática del contador de uso a los 2 años, aprobada por Caty (30/11): tarea `glow-limpieza-uso` en Supabase.
 - [ ] Revisión de los textos por una abogada. Decisiones a confirmar: desistimiento con devolución íntegra en 14 días, edad mínima 18 años.
 - [ ] QR final y lanzamiento.
 
