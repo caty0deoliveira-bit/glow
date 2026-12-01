@@ -333,8 +333,8 @@ const TEST_MODE=false; /* true = todo desbloqueado para probar sin pagar */
 const SB_URL='https://pzucpyzggotcedvpghli.supabase.co';
 const SB_KEY='sb_publishable_VXSxe5-1cIxyEqzvcFJQvw_3azjWfRE'; /* clave pública: segura en el navegador con RLS */
 const PAY={esencial:'https://buy.stripe.com/5kQaEY2Iu0OgcMf4oF53O03',caty:'https://buy.stripe.com/28E00kcj40OgeUnf3j53O04'};
-/* Promoción aprobada por Caty (28/11/2026): cupón de Stripe GLOW20, 20 % solo el primer mes, en los dos planes, válido hasta el 5/12/2026 a las 23:59 (Madrid). Stripe lo caduca solo; aquí solo se muestra el aviso y se rellena el código. */
-const PROMO={codigo:'GLOW20',hasta:Date.parse('2026-12-05T23:59:59+01:00')};
+/* Promoción aprobada por Caty (28/11/2026): cupón de Stripe GLOW20, 20 % solo el primer mes, en los dos planes, válido hasta el 12/12/2026 a las 23:59 (Madrid); alargado una semana el 1/12 a petición de Caty. Stripe lo caduca solo; aquí solo se muestra el aviso y se rellena el código. */
+const PROMO={codigo:'GLOW20',hasta:Date.parse('2026-12-12T23:59:59+01:00')};
 const promoActiva=()=>Date.now()<=PROMO.hasta;
 const PORTAL='https://billing.stripe.com/p/login/00weVe96SbsU6nR2gx53O00';
 const CUENTA='glow.cuenta'; /* separado de tus datos: «Borrar todo» no te quita el plan */
@@ -362,7 +362,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.8';
+const VER='1.8.1';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -682,7 +682,7 @@ const I={
 function brandBar(){return`<div class="brandbar"><div class="brand">${I.logo}Glow <span>by Caty</span></div>${TEST_MODE?'<span class="protobtn" style="cursor:default">Versión de prueba</span>':''}</div>`}
 const avatar='<span class="avatar" aria-hidden="true">CD</span>';
 const PLANS={esencial:{n:'Glow Esencial',p:10},caty:{n:'Glow con Caty',p:15}};
-function plansHtml(){return`${promoActiva()?`<div class="promo glass"><b>Código ${PROMO.codigo}: 20 % de descuento el primer mes</b><span>Hasta el sábado 5 de diciembre. Ya va puesto en la página de pago: 8 € en Glow Esencial o 12 € en Glow con Caty el primer mes y luego el precio normal.</span></div>`:''}
+function plansHtml(){return`${promoActiva()?`<div class="promo glass"><b>Código ${PROMO.codigo}: 20 % de descuento el primer mes</b><span>Hasta el sábado 12 de diciembre. Ya va puesto en la página de pago: 8 € en Glow Esencial o 12 € en Glow con Caty el primer mes y luego el precio normal.</span></div>`:''}
 <section class="card glass plan"><div class="plan-h"><h2>Glow Esencial</h2><div class="price"><b>10 €</b><span>/mes</span></div></div>
  <ul class="feats"><li>Tu rutina completa de mañana y noche</li><li>2 productos recomendados por paso, según tu presupuesto</li><li>Seguimiento del asistente de Caty</li><li>Nuevas fotos y simulación cuando quieras</li></ul>
  <button class="btn ghost" data-act="buy" data-arg="esencial">Elegir Glow Esencial</button></section>

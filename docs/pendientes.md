@@ -57,7 +57,8 @@
 - [x] Cupón en Stripe: 20 % solo el primer mes, solo para Glow Esencial y Glow con Caty, caduca el 5/12/2026 a las 23:59. Código GLOW20 con la misma caducidad.
 - [x] «Permitir códigos promocionales» activado en los dos enlaces de pago. Probado sin pagar: 8 € y 12 € el primer mes.
 - [x] Aviso en la pantalla de planes y código ya puesto al pagar; desaparece solo el 6/12. Las testers no lo ven.
-- [ ] Después del 5/12: quitar `PROMO` de index.html (opcional, ya no se muestra).
+- [x] Alargado hasta el 12/12/2026 23:59 (1/12, pedido por Caty): cupón nuevo «GLOW20 · 20 % el primer mes (hasta 12 dic)» con el mismo código; el código antiguo quedó archivado sin canjes.
+- [ ] Después del 12/12: quitar `PROMO` de index.html (opcional, ya no se muestra).
 
 ## Fase 4: legal y lanzamiento (empezada 28/11)
 - [x] `legal.html`: aviso legal, privacidad, condiciones y cookies, marcado como borrador. Enlazado en portada, planes y Ajustes.
