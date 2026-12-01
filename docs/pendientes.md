@@ -72,7 +72,9 @@
 - [x] Opiniones con perfil básico (sexo, rango de edad, país, tipo de piel, plan, pasos, presupuesto; nombre y email si los dejó), desmarcable. Panel: columna «Quién» y filtros por sexo. Migración `005_opiniones_perfil.sql` aplicada.
 - [x] Cuestionario de hombres más corto (30/11, Caty lo dejó a mi criterio): fuera plazo, productos concretos, tipo de cosmética y «¿algo más?». Se mantiene «Tu día a día» (consejos de tabaco y sueño con evidencia). 30 → 26 pantallas como máximo.
 - [ ] Revisión de los textos por una abogada. Decisiones a confirmar: desistimiento con devolución íntegra en 14 días, edad mínima 18 años.
-- [ ] QR final y lanzamiento.
+- [x] QR definitivo (1/12): `docs/qr/` (imprimir 20×25 cm a 300 ppp, historia de Instagram, QR solo en PNG y SVG). Comprobado que se lee.
+- [x] Amazon: web de la app añadida en las cuentas de España y EE. UU. (Caty, 1/12).
+- [ ] Lanzamiento.
 
 ## Lo que tiene que hacer Caty
 - Añadir `https://caty0deoliveira-bit.github.io/glow/` como sitio web en Amazon Afiliados España y EE. UU.
