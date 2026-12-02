@@ -132,3 +132,8 @@ A petición de Caty se añadieron limpiadores, sérums de ceramidas y ectoína, 
 ### Cambio 30/11/2026: opiniones con perfil y cuestionario de hombres
 - La opinión lleva un perfil básico visible y desmarcable (sin etapa hormonal ni salud). El panel muestra quién la escribe.
 - Para hombres se ocultan `plazo`, `prodtxt`, `cos` y `extra` (`solo_si` sexo Mujer o Prefiero no decirlo). El motor usa entonces solo el presupuesto para elegir productos y el «sin perfume» por piel sensible.
+
+### Cambio 2/12/2026: correcciones de Caty
+- Selección de productos: con preferencias de cosmética marcadas, solo entran productos con alguna de ellas y dentro del presupuesto; si solo uno encaja, se muestra uno.
+- Rutina de noche: el contorno de ojos va justo después de la limpieza, antes de los sérums (indicación de Caty como farmacéutica).
+- Nuevo paso `pm6` «Aceite sellante» (categoría `aceite`) al final de la noche si la rutina es de 6 o más pasos, la piel no es grasa y la usuaria tiene 40 años o más o está en peri/menopausia. Evidencia: PubMed 38312314 y 29280987.

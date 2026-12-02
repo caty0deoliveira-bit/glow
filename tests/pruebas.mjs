@@ -117,6 +117,18 @@ const res8=await pg.evaluate(()=>{
  out.push(['Contorno en embarazo: nunca el de retinal',!!c&&c.pk.length>0&&!c.pk.some(p=>p.ret)]);
  loadSample();S.a.fase=lab('fase','Lactancia');const P=plan();
  out.push(['Lactancia: ningún producto con retinoide en toda la rutina',[...P.am,...P.pm].every(s=>s.pk.every(p=>!p.ret))]);
+ {loadSample();const lab=(id,l)=>qq(id).o.indexOf(l);S.a.cos=[lab('cos','Coreana'),lab('cos','Alta gama')];S.a.pres=3;const P=plan();
+  const pk=[...P.am,...P.pm].flatMap(x=>x.pk);
+  out.push(['Coreana + alta gama: nunca CeraVe ni productos fuera de esas preferencias',pk.length>0&&!pk.some(p=>p.b==='CeraVe')&&[...P.am,...P.pm].filter(x=>x.cat==='hidraRica'||x.cat==='hidraLigera').every(x=>x.pk.every(p=>p.c.includes('co')||p.c.includes('ag')))]);
+  S.a.cos=[lab('cos','Coreana')];S.a.pres=0;const P2=plan();
+  out.push(['Solo coreana y presupuesto bajo: hidratantes coreanas económicas',[...P2.am,...P2.pm].filter(x=>/hidra/.test(x.cat)).every(x=>x.pk.length&&x.pk.every(p=>p.c.includes('co')&&p.t<=1))]);
+  out.push(['Hidratantes: más opciones coreanas y de alta gama',prodList('hidraRica').filter(p=>p.c.includes('co')).length>=6&&prodList('hidraRica').some(p=>p.b==='Clinique')&&prodList('hidraRica').some(p=>p.b==='Elizabeth Arden')&&prodList('hidraLigera').some(p=>/Purito/.test(p.b))]);
+  out.push(['Protector de Meisani con ectoína en el catálogo',prodList('spf').some(p=>p.b==='Meisani')]);}
+ {loadSample();S.a.pasos=2;S.a.estado=[qq('estado').o.indexOf('Ojeras o bolsas')];const P=plan();const ids=P.pm.map(x=>x.id);
+  out.push(['Contorno de ojos antes de los sérums de noche',ids.indexOf('pm4')>=0&&ids.indexOf('pm4')<ids.indexOf('pm2')]);
+  out.push(['Piel madura con rutina completa: aceite sellante como último paso',ids[ids.length-1]==='pm6'&&P.pm.find(x=>x.id==='pm6').pk.length>0&&P.pm.find(x=>x.id==='pm6').ev==='38312314']);
+  S.a.pasos=1;out.push(['Sin rutina completa no hay aceite sellante',!plan().pm.some(x=>x.id==='pm6')]);
+  S.a.pasos=2;S.a.edad=28;S.a.fase=qq('fase').o.indexOf('Ciclos regulares');out.push(['Piel joven: sin aceite sellante',!plan().pm.some(x=>x.id==='pm6')]);}
  {const n0=Date.now;Date.now=()=>Date.parse('2026-12-12T22:00:00Z');const antes=plansHtml().includes('GLOW20');Date.now=()=>Date.parse('2026-12-12T23:00:01Z');const despues=plansHtml().includes('GLOW20');Date.now=n0;out.push(['GLOW20: el aviso aparece hasta el 12/12 a las 23:59 y luego desaparece',antes&&!despues])}
  S=fresh();render();return out});
 for(const [n,o] of res8){console.log((o?'PASA ':'FALLA')+'  '+n);if(!o)fail++}

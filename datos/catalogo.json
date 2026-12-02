@@ -1,5 +1,5 @@
 {
- "version": "2026-11-27",
+ "version": "2026-12-02",
  "aprobado_por_caty": true,
  "reglas": {
   "marcas_excluidas": [
@@ -25,7 +25,8 @@
    "Natural o clean": "natural"
   },
   "precios": "No mostrar precios de Amazon (política de Amazon Afiliados).",
-  "preocupaciones_contorno": "En el contorno de ojos se priorizan los productos cuya lista «preocupaciones» coincide con las de la usuaria (ojeras, bolsas, líneas)."
+  "preocupaciones_contorno": "En el contorno de ojos se priorizan los productos cuya lista «preocupaciones» coincide con las de la usuaria (ojeras, bolsas, líneas).",
+  "preferencias_estrictas": "Si la usuaria marca preferencias de cosmética, solo se eligen productos con alguna de esas etiquetas y dentro de su presupuesto; los demás solo entran si no hay ninguno que cumpla."
  },
  "categorias": [
   {
@@ -511,6 +512,86 @@
      "amazon_us_asin": null,
      "amazon_us_busqueda": null,
      "yesstyle_pid": "1123469827"
+    },
+    {
+     "marca": "belif",
+     "producto": "The True Cream Moisturizing Bomb",
+     "nivel_precio": 2,
+     "nivel_precio_texto": "Precio medio",
+     "etiquetas": [
+      "coreana",
+      "lleva_perfume"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": "belif The True Cream Moisturizing Bomb",
+     "yesstyle_pid": null
+    },
+    {
+     "marca": "Purito SEOUL",
+     "producto": "Wonder Releaf Centella Cream Unscented",
+     "nivel_precio": 1,
+     "nivel_precio_texto": "Económico",
+     "etiquetas": [
+      "coreana",
+      "low_cost"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "yesstyle",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": null,
+     "yesstyle_pid": "1127264625"
+    },
+    {
+     "marca": "Sulwhasoo",
+     "producto": "Concentrated Ginseng Rejuvenating Cream Rich",
+     "nivel_precio": 3,
+     "nivel_precio_texto": "Premium",
+     "etiquetas": [
+      "coreana",
+      "alta_gama",
+      "lleva_perfume"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "yesstyle",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": null,
+     "yesstyle_pid": "1132002357"
+    },
+    {
+     "marca": "Clinique",
+     "producto": "Dramatically Different Moisturizing Lotion+",
+     "nivel_precio": 2,
+     "nivel_precio_texto": "Precio medio",
+     "etiquetas": [
+      "alta_gama"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": "B004ZJQIH6",
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": "Clinique Dramatically Different Moisturizing Lotion+",
+     "yesstyle_pid": null
+    },
+    {
+     "marca": "Elizabeth Arden",
+     "producto": "Advanced Ceramide Lift and Firm Day Cream",
+     "nivel_precio": 3,
+     "nivel_precio_texto": "Premium",
+     "etiquetas": [
+      "alta_gama",
+      "lleva_perfume"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": "Elizabeth Arden Advanced Ceramide Lift and Firm Day Cream",
+     "yesstyle_pid": null
     }
    ]
   },
@@ -562,6 +643,53 @@
      "amazon_es_asin": "B0G85RRNY8",
      "amazon_us_asin": "B0G85RRNY8",
      "amazon_us_busqueda": null,
+     "yesstyle_pid": null
+    },
+    {
+     "marca": "Purito SEOUL",
+     "producto": "Oat-In Calming Gel Cream",
+     "nivel_precio": 1,
+     "nivel_precio_texto": "Económico",
+     "etiquetas": [
+      "coreana",
+      "low_cost"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "yesstyle",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": null,
+     "yesstyle_pid": "1105145092"
+    },
+    {
+     "marca": "Centellian24",
+     "producto": "Madeca Cream Hydra Calming",
+     "nivel_precio": 1,
+     "nivel_precio_texto": "Económico",
+     "etiquetas": [
+      "coreana",
+      "low_cost"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "yesstyle",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": null,
+     "yesstyle_pid": "1137457047"
+    },
+    {
+     "marca": "Clinique",
+     "producto": "Dramatically Different Moisturizing Gel",
+     "nivel_precio": 2,
+     "nivel_precio_texto": "Precio medio",
+     "etiquetas": [
+      "alta_gama"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": "Clinique Dramatically Different Moisturizing Gel",
      "yesstyle_pid": null
     }
    ]
@@ -647,6 +775,19 @@
      "amazon_us_asin": null,
      "amazon_us_busqueda": null,
      "yesstyle_pid": "1122974582"
+    },
+    {
+     "marca": "Meisani",
+     "producto": "Aloe-lujah Sunscreen Serum SPF50+ (con ectoína)",
+     "nivel_precio": 2,
+     "nivel_precio_texto": "Precio medio",
+     "etiquetas": [],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": "Meisani Aloe-lujah Sunscreen Serum SPF50",
+     "yesstyle_pid": null
     }
    ]
   },
@@ -1072,6 +1213,60 @@
      "amazon_us_asin": null,
      "amazon_us_busqueda": null,
      "yesstyle_pid": "1052684699"
+    }
+   ]
+  },
+  {
+   "id": "aceite",
+   "nombre": "Aceite sellante",
+   "productos": [
+    {
+     "marca": "The Ordinary",
+     "producto": "100% Plant-Derived Squalane",
+     "nivel_precio": 1,
+     "nivel_precio_texto": "Económico",
+     "etiquetas": [
+      "low_cost"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": "B0719WNNK4",
+     "amazon_us_asin": "B0719WNNK4",
+     "amazon_us_busqueda": null,
+     "yesstyle_pid": null
+    },
+    {
+     "marca": "melixir",
+     "producto": "Vegan Squalane Face Oil",
+     "nivel_precio": 1,
+     "nivel_precio_texto": "Económico",
+     "etiquetas": [
+      "coreana",
+      "low_cost",
+      "lleva_perfume"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "yesstyle",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": null,
+     "yesstyle_pid": "1105002255"
+    },
+    {
+     "marca": "Clarins",
+     "producto": "Blue Orchid Face Treatment Oil",
+     "nivel_precio": 3,
+     "nivel_precio_texto": "Premium",
+     "etiquetas": [
+      "alta_gama",
+      "lleva_perfume"
+     ],
+     "contiene_retinoide": false,
+     "tienda": "amazon",
+     "amazon_es_asin": null,
+     "amazon_us_asin": null,
+     "amazon_us_busqueda": "Clarins Blue Orchid Face Treatment Oil",
+     "yesstyle_pid": null
     }
    ]
   }
