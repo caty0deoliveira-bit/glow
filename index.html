@@ -136,6 +136,7 @@ textarea.field{min-height:140px;resize:vertical}
 .chip-btn[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg);border-color:var(--sel-bg)}
 .qfoot{position:fixed;left:0;right:0;bottom:0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) 55%,transparent)}
 .qfoot .in{max-width:440px;margin:0 auto}
+.qnote{margin:0 0 8px;text-align:center;font-size:13px;color:var(--muted)}
 
 /* fotos */
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
@@ -362,7 +363,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.8.1';
+const VER='1.8.2';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -713,6 +714,7 @@ function canNext(q){const v=S.a[q.id];
  if(q.k==='group')return q.g.every(x=>S.a[x.id]!=null);
  return true}
 
+let qVista=-1,qBloqueo=0;const qLibre=()=>Date.now()>=qBloqueo;
 function vQuiz(){
  if(!visible(Q[S.qi])){const j=sigVisible(S.qi);S.qi=j<0?antVisible(S.qi):j}
  const q=Q[S.qi],v=S.a[q.id],last=sigVisible(S.qi)<0,oc=opcionesOcultas(q),vis=Q.filter(visible),pos=vis.indexOf(q);
@@ -723,12 +725,15 @@ function vQuiz(){
  if(q.k==='text')b=`<textarea id="f-${q.id}" class="field glass" placeholder="${q.ph}" data-field="${q.id}">${esc(v)}</textarea>`;
  if(q.k==='group')b=`<div class="group">${q.g.map(x=>`<div><h3>${x.l}</h3><div class="chips">${x.o.map((o,i)=>`<button class="chip-btn glass" aria-pressed="${S.a[x.id]===i}" data-act="grp" data-arg="${x.id}:${i}">${o}</button>`).join('')}</div></div>`).join('')}</div>`;
  if(q.k==='photos')b=photoSlots()+`<div class="tips glass"><div>Luz natural de frente, cerca de una ventana</div><div>Sin maquillaje y con el pelo recogido</div><div>Misma luz y hora cuando repitas las fotos</div><div>Se guardan solo en tu teléfono</div></div>`;
- const label=last?(Object.keys(S.ph).length?'Ver mi tipo de piel':'Ver mi tipo de piel sin fotos'):'Siguiente';
+ if(qVista!==S.qi){qVista=S.qi;qBloqueo=Date.now()+450}
+ const faltan=q.k==='group'?q.g.filter(x=>S.a[x.id]==null).length:0;
+ const label=last?(Object.keys(S.ph).length?'Ver mi tipo de piel':'Ver mi tipo de piel sin fotos'):q.k==='group'&&faltan?`Te ${faltan===1?'falta 1 respuesta':`faltan ${faltan} respuestas`}`:q.k==='text'&&!String(v||'').trim()?'Saltar':'Siguiente';
+ const nota=q.k==='multi'&&!(v||[]).length?`<p class="qnote">Puedes marcar varias. Luego pulsa «Siguiente».</p>`:'';
  return`${brandBar()}
 <header class="qhead"><button class="icon-btn" data-act="back" aria-label="Atrás">${I.back}</button><div><small>Sección ${q.s+1} de ${SECS.length}</small><b>${SECS[q.s]}</b></div></header>
 <div class="bar"><i style="width:${(pos+1)/vis.length*100}%"></i></div>
 <h1 class="qt">${q.t}</h1>${q.h?`<p class="hint">${q.h}</p>`:''}${b}
-<div class="qfoot"><div class="in"><button id="next" class="btn" data-act="next" ${canNext(q)?'':'disabled'}>${label}</button></div></div>`}
+<div class="qfoot"><div class="in">${nota}<button id="next" class="btn" data-act="next" ${canNext(q)?'':'disabled'}>${label}</button></div></div>`}
 
 function photoSlots(){return`<div class="slots">${SLOTS.map(([k,l])=>{const p=S.ph[k];return`<label class="slot glass ${p?'has':''}">${p?`<img src="${p.d}" alt="">`:''}<span class="lbl">${p?'':I.cam}<span>${l}</span></span><input type="file" accept="image/*" hidden data-slot="${k}"></label>`}).join('')}</div>`}
 function chipList(a,cls){return a.length?`<div class="tagl">${a.map(x=>`<span class="tag ${cls||''}">${esc(x)}</span>`).join('')}</div>`:'<small>Sin datos</small>'}
@@ -967,12 +972,15 @@ const ACT={
  start(){if(S.sample){const k={plan:S.plan,vence:S.vence,inv:S.inv};S=fresh();Object.assign(S,k)}S.screen='quiz';go();track('cuestionario_inicio')},
  sample(){if(Object.keys(S.a).length&&!S.sample){sheet(`<h2>¿Cargar el ejemplo?</h2><p>Se reemplazarán tus respuestas y fotos por un perfil de ejemplo.</p><div class="stack"><button class="btn" data-act="sampleyes">Cargar ejemplo</button><button class="btn ghost" data-act="close">Cancelar</button></div>`)}else{loadSample();go();track('ejemplo');toast('Ejemplo: mujer de 47 años en perimenopausia')}},
  sampleyes(){closeSheet();loadSample();go();track('ejemplo');toast('Ejemplo: mujer de 47 años en perimenopausia')},
- pick(i){const q=Q[S.qi];S.a[q.id]=+i;limpiarOcultas();save();render(true);setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&j>=0){S.qi=j;go()}},260)},
- tog(i){i=+i;const q=Q[S.qi];let a=(S.a[q.id]||[]).slice();
+ pick(i){if(!qLibre())return;const q=Q[S.qi];S.a[q.id]=+i;limpiarOcultas();save();render(true);setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&j>=0){S.qi=j;go()}},260)},
+ tog(i){if(!qLibre())return;i=+i;const q=Q[S.qi];let a=(S.a[q.id]||[]).slice();
   if(a.includes(i))a=a.filter(x=>x!==i);
   else{if(q.none!=null)a=i===q.none?[]:a.filter(x=>x!==q.none);if(q.max&&a.length>=q.max){toast(`Elige hasta ${q.max}. Quita una para cambiarla.`);return}a.push(i)}
-  S.a[q.id]=a;go(true)},
- grp(arg){const[id,i]=arg.split(':');S.a[id]=+i;go(true)},
+  S.a[q.id]=a;go(true);
+  if(q.none!=null&&i===q.none&&a.length===1)setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&(S.a[q.id]||[]).join()===String(q.none)&&j>=0){S.qi=j;go()}},260)},
+ grp(arg){if(!qLibre())return;const[id,i]=arg.split(':');S.a[id]=+i;go(true);
+  const q=Q[S.qi],k=q.k==='group'?q.g.findIndex(x=>S.a[x.id]==null):-1;
+  if(k>=0){const el=document.querySelectorAll('.group > div')[k];if(el&&el.getBoundingClientRect().bottom>innerHeight-110)el.scrollIntoView({behavior:'smooth',block:'center'})}},
  next(){const j=sigVisible(S.qi);if(j>=0){const a=Q[S.qi].s;S.qi=j;go();if(Q[S.qi].s!==a)track('seccion',Q[S.qi].s+1)}else{S.screen='app';S.tab='piel';go();track('cuestionario_fin')}},
  back(){const j=antVisible(S.qi);if(j>=0){S.qi=j;go()}else{S.screen='welcome';go()}},
  tab(t){S.tab=t;S.screen='app';go();track('pestana',t);if(t==='rutina')track(paid()?'rutina_vista':'rutina_bloqueada');if(t==='sim'&&!simVista){simVista=1;track('simulacion')}},

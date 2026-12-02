@@ -74,6 +74,7 @@
 - [ ] Revisión de los textos por una abogada. Decisiones a confirmar: desistimiento con devolución íntegra en 14 días, edad mínima 18 años.
 - [x] QR definitivo (1/12): `docs/qr/` (imprimir 20×25 cm a 300 ppp, historia de Instagram, QR solo en PNG y SVG). Comprobado que se lee.
 - [x] Amazon: web de la app añadida en las cuentas de España y EE. UU. (Caty, 1/12).
+- [x] Cuestionario más claro (2/12, por comentarios de una amiga: «unas se quedan colgadas y otras pasan rápido»): aviso «Puedes marcar varias. Luego pulsa Siguiente», «Ninguna» avanza sola, «Tu día a día» dice cuántas faltan y baja sola a la siguiente, las de texto opcional dicen «Saltar», y un doble toque ya no salta la pregunta siguiente. Sin cambios en preguntas ni opciones (Caty: la de enfermedades se queda igual).
 - [ ] Lanzamiento.
 
 ## Lo que tiene que hacer Caty

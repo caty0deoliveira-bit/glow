@@ -57,7 +57,7 @@ const res6=await pg.evaluate(()=>{
  S.qi=idx('med');render(true);out.push(['Mujer: ve todas las opciones de medicamentos',document.querySelector('#app').innerText.includes('Anticonceptivos')]);
  S=fresh();S.screen='quiz';S.a.sexo=lab('sexo','Prefiero no decirlo');S.qi=idx('pais');S.a.pais=0;ACT.next();
  out.push(['Prefiero no decirlo: puede indicar su etapa',Q[S.qi].id==='fase']);
- loadSample();S.a.fase=lab('fase','Embarazo');S.a.med=[lab('med','Anticonceptivos hormonales')];S.qi=0;S.screen='quiz';ACT.pick(lab('sexo','Hombre'));
+ loadSample();S.a.fase=lab('fase','Embarazo');S.a.med=[lab('med','Anticonceptivos hormonales')];S.qi=0;S.screen='quiz';qBloqueo=0;ACT.pick(lab('sexo','Hombre'));
  out.push(['Cambiar a hombre borra respuestas que no aplican',S.a.fase==null&&!(S.a.med||[]).includes(lab('med','Anticonceptivos hormonales'))]);
  loadSample();S.a.sexo=lab('sexo','Hombre');S.a.fase=lab('fase','Embarazo');const P=plan();
  out.push(['Motor: para un hombre no cuenta la etapa hormonal',P.pm.some(x=>x.cat==='retinoide')&&!P.ret===false]);
@@ -234,6 +234,10 @@ res9.push(['Legal: enlaces en portada y en planes',await pg.evaluate(()=>{S=fres
 res9.push(['Cuestionario de hombres: sin plazo, productos concretos ni preferencias; el de mujeres igual',await pg.evaluate(()=>{const ids=['plazo','prodtxt','cos','extra'];const lab=l=>qq('sexo').o.indexOf(l);
  const vis=sx=>{S=fresh();S.a.sexo=lab(sx);return Q.filter(q=>visible(q)).map(q=>q.id)};
  const h=vis('Hombre'),m=vis('Mujer');S=fresh();render(true);return ids.every(i=>!h.includes(i))&&ids.every(i=>m.includes(i))&&h.includes('vida')&&h.includes('afeitado')&&m.length===29&&h.length===25})]);
+res9.push(['Cuestionario: un doble toque no salta la pregunta siguiente',await pg.evaluate(async()=>{S=fresh();S.screen='quiz';S.a.sexo=0;S.qi=Q.findIndex(q=>q.id==='a1');render(true);qBloqueo=0;ACT.pick(0);await new Promise(r=>setTimeout(r,320));const en=Q[S.qi].id;ACT.pick(0);await new Promise(r=>setTimeout(r,320));return en==='a2'&&Q[S.qi].id==='a2'&&S.a.a2==null})]);
+res9.push(['Cuestionario: «Ninguna» en enfermedades avanza sola',await pg.evaluate(async()=>{S=fresh();S.screen='quiz';S.a.sexo=0;S.qi=Q.findIndex(q=>q.id==='enf');render(true);qBloqueo=0;ACT.tog(0);await new Promise(r=>setTimeout(r,400));return Q[S.qi].id==='alerg'})]);
+res9.push(['Cuestionario: en varias respuestas avisa de pulsar «Siguiente»',await pg.evaluate(()=>{S=fresh();S.screen='quiz';S.a.sexo=0;S.qi=Q.findIndex(q=>q.id==='estado');render(true);return document.querySelector('.qnote')?.innerText.includes('Siguiente')})]);
+res9.push(['Cuestionario: «Tu día a día» dice cuántas faltan y el texto opcional dice «Saltar»',await pg.evaluate(()=>{S=fresh();S.screen='quiz';S.a.sexo=0;S.qi=Q.findIndex(q=>q.id==='vida');render(true);const a=document.getElementById('next').innerText;S.qi=Q.findIndex(q=>q.id==='alerg');render(true);const b=document.getElementById('next').innerText;S=fresh();render(true);return /faltan 5 respuestas/.test(a)&&b==='Saltar'})]);
 res9.push(['Sin Google Fonts ni otros servidores de terceros en la app',await pg.evaluate(()=>!document.querySelector('link[href*="googleapis"],link[href*="gstatic"]'))]);
 const lg=await ctx.newPage();await lg.goto(URL+'legal.html');
 res9.push(['Legal: aviso, privacidad, condiciones y cookies, marcado como borrador',await lg.evaluate(()=>['aviso','privacidad','condiciones','cookies'].every(id=>document.getElementById(id))&&document.body.innerText.includes('Borrador')&&document.body.innerText.includes('Y3968612E'))]);
