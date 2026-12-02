@@ -1,1274 +1,1423 @@
 {
- "version": "2026-12-02",
- "aprobado_por_caty": true,
- "reglas": {
-  "marcas_excluidas": [
-   "Freshly Cosmetics",
-   "Cocunat"
-  ],
-  "motivo_exclusion": "Caty no recomienda marcas que hacen marketing del miedo «clean».",
-  "productos_por_paso": 2,
-  "embarazo_lactancia": "No mostrar productos con contiene_retinoide=true.",
-  "noches_sin_retinoide": "No mostrar productos con contiene_retinoide=true en el paso de noches alternas.",
-  "sin_perfume": "Bajar prioridad a etiqueta lleva_perfume.",
-  "nivel_maximo_por_presupuesto": [
-   1,
-   2,
-   3,
-   3
-  ],
-  "preferencias_a_etiquetas": {
-   "Low cost": "low_cost",
-   "Coreana": "coreana",
-   "Farmacia y dermocosmética": "farmacia",
-   "Alta gama": "alta_gama",
-   "Natural o clean": "natural"
+  "version": "2026-12-02b",
+  "aprobado_por_caty": true,
+  "reglas": {
+    "marcas_excluidas": [
+      "Freshly Cosmetics",
+      "Cocunat"
+    ],
+    "motivo_exclusion": "Caty no recomienda marcas que hacen marketing del miedo «clean».",
+    "productos_por_paso": 2,
+    "embarazo_lactancia": "No mostrar productos con contiene_retinoide=true.",
+    "noches_sin_retinoide": "No mostrar productos con contiene_retinoide=true en el paso de noches alternas.",
+    "sin_perfume": "Bajar prioridad a etiqueta lleva_perfume.",
+    "nivel_maximo_por_presupuesto": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "preferencias_a_etiquetas": {
+      "Low cost": "low_cost",
+      "Coreana": "coreana",
+      "Farmacia y dermocosmética": "farmacia",
+      "Alta gama": "alta_gama",
+      "Natural o clean": "natural"
+    },
+    "precios": "No mostrar precios de Amazon (política de Amazon Afiliados).",
+    "preocupaciones_contorno": "En el contorno de ojos se priorizan los productos cuya lista «preocupaciones» coincide con las de la usuaria (ojeras, bolsas, líneas).",
+    "preferencias_estrictas": "Si la usuaria marca preferencias de cosmética, solo se eligen productos con alguna de esas etiquetas y dentro de su presupuesto; los demás solo entran si no hay ninguno que cumpla."
   },
-  "precios": "No mostrar precios de Amazon (política de Amazon Afiliados).",
-  "preocupaciones_contorno": "En el contorno de ojos se priorizan los productos cuya lista «preocupaciones» coincide con las de la usuaria (ojeras, bolsas, líneas).",
-  "preferencias_estrictas": "Si la usuaria marca preferencias de cosmética, solo se eligen productos con alguna de esas etiquetas y dentro de su presupuesto; los demás solo entran si no hay ninguno que cumpla."
- },
- "categorias": [
-  {
-   "id": "limpGel",
-   "nombre": "Limpiador en gel",
-   "productos": [
+  "categorias": [
     {
-     "marca": "CeraVe",
-     "producto": "Gel Limpiador Espumoso",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B07C5XD33D",
-     "amazon_us_asin": "B01N1LL62W",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
+      "id": "limpGel",
+      "nombre": "Limpiador en gel",
+      "productos": [
+        {
+          "marca": "CeraVe",
+          "producto": "Gel Limpiador Espumoso",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B07C5XD33D",
+          "amazon_us_asin": "B01N1LL62W",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "COSRX",
+          "producto": "Low pH Good Morning Gel Cleanser",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1052684732"
+        },
+        {
+          "marca": "Anua",
+          "producto": "Heartleaf Quercetinol Pore Deep Cleansing Foam",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1129006061"
+        }
+      ]
     },
     {
-     "marca": "COSRX",
-     "producto": "Low pH Good Morning Gel Cleanser",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1052684732"
+      "id": "limpCrema",
+      "nombre": "Limpiador suave",
+      "productos": [
+        {
+          "marca": "CeraVe",
+          "producto": "Limpiador Crema-Espuma Hidratante",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B08GCK4MYS",
+          "amazon_us_asin": "B0B33M2XLR",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Round Lab",
+          "producto": "1025 Dokdo Cleanser",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1074113181"
+        },
+        {
+          "marca": "La Roche-Posay",
+          "producto": "Toleriane Crema Limpiadora",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": "B01N7T7JKJ",
+          "amazon_us_busqueda": "La Roche-Posay Toleriane Hydrating Gentle Cleanser",
+          "yesstyle_pid": null
+        }
+      ]
     },
     {
-     "marca": "Anua",
-     "producto": "Heartleaf Quercetinol Pore Deep Cleansing Foam",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1129006061"
+      "id": "balsamo",
+      "nombre": "Primera limpieza",
+      "productos": [
+        {
+          "marca": "Banila Co",
+          "producto": "Clean It Zero Cleansing Balm Original",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1128890370"
+        },
+        {
+          "marca": "CeraVe",
+          "producto": "Limpiador en Aceite Espumoso Hidratante",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B09CCJD53W",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "CeraVe Hydrating Foaming Oil Cleanser",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "heimish",
+          "producto": "All Clean Balm",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1053102258"
+        },
+        {
+          "marca": "Anua",
+          "producto": "Heartleaf Pore Control Cleansing Oil Mild (sin perfume)",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1128989172"
+        }
+      ]
+    },
+    {
+      "id": "vitc",
+      "nombre": "Vitamina C",
+      "productos": [
+        {
+          "marca": "L'Oréal Paris",
+          "producto": "Revitalift Clinical Sérum 12% Vitamina C Pura",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0BKLWC84G",
+          "amazon_us_asin": "B0B645WSPG",
+          "amazon_us_busqueda": "L'Oreal Paris Revitalift 12% Pure Vitamin C Serum",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Dear, Klairs",
+          "producto": "Freshly Juiced Vitamin Drop",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1060708173"
+        },
+        {
+          "marca": "ISDIN",
+          "producto": "Flavo-C Ultraglican (ampollas)",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B01BMLQ19Y",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Medik8",
+          "producto": "C-Tetra",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B002KKZQ84",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Perricone MD",
+          "producto": "Vitamin C Ester CCC+ Ferulic Brightening Complex",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Perricone MD CCC+ Ferulic Brightening Complex",
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "vitcSuave",
+      "nombre": "Antioxidante suave",
+      "productos": [
+        {
+          "marca": "Dear, Klairs",
+          "producto": "Freshly Juiced Vitamin Drop",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1060708173"
+        },
+        {
+          "marca": "Medik8",
+          "producto": "C-Tetra",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B002KKZQ84",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "niacin",
+      "nombre": "Niacinamida",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "Niacinamide 5% Face and Body Emulsion",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0DFYFXDDP",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Beauty of Joseon",
+          "producto": "Glow Serum: Propolis + Niacinamide",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1089210994"
+        }
+      ]
+    },
+    {
+      "id": "barrera",
+      "nombre": "Sérum de ceramidas o ectoína",
+      "productos": [
+        {
+          "marca": "9wishes",
+          "producto": "Cera Barrier Ampule (ceramidas y ectoína)",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1135172876"
+        },
+        {
+          "marca": "By Wishtrend",
+          "producto": "Ceramide Milky Ampoule",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1116256744"
+        },
+        {
+          "marca": "Paula's Choice",
+          "producto": "Booster 7% Ectoína",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0FJ8H7QQQ",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "The Ordinary",
+          "producto": "Soothing & Barrier Support Serum",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0CJ3CXTW6",
+          "amazon_us_asin": "B0CJ3CXTW6",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Elizabeth Arden",
+          "producto": "Advanced Ceramide Capsules Daily Youth Restoring Serum",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B06WLQWXY6",
+          "amazon_us_asin": "B06WLQWXY6",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "hidraRica",
+      "nombre": "Hidratante con ceramidas",
+      "productos": [
+        {
+          "marca": "CeraVe",
+          "producto": "Crema Hidratante",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B07CHPWFXK",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "CeraVe Moisturizing Cream 16 oz",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Round Lab",
+          "producto": "1025 Dokdo Cream",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1074113215"
+        },
+        {
+          "marca": "AESTURA",
+          "producto": "Atobarrier 365 Cream",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1128134342"
+        },
+        {
+          "marca": "ILLIYOON",
+          "producto": "Ceramide Ato Concentrate Cream",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1135298702"
+        },
+        {
+          "marca": "Dr.Jart+",
+          "producto": "Ceramidin Skin Barrier Moisturizing Cream",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1123469827"
+        },
+        {
+          "marca": "belif",
+          "producto": "The True Cream Moisturizing Bomb",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "belif The True Cream Moisturizing Bomb",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Purito SEOUL",
+          "producto": "Wonder Releaf Centella Cream Unscented",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1127264625"
+        },
+        {
+          "marca": "Sulwhasoo",
+          "producto": "Concentrated Ginseng Rejuvenating Cream Rich",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "coreana",
+            "alta_gama",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1132002357"
+        },
+        {
+          "marca": "Clinique",
+          "producto": "Dramatically Different Moisturizing Lotion+",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B004ZJQIH6",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Clinique Dramatically Different Moisturizing Lotion+",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Elizabeth Arden",
+          "producto": "Advanced Ceramide Lift and Firm Day Cream",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Elizabeth Arden Advanced Ceramide Lift and Firm Day Cream",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Perricone MD",
+          "producto": "Cold Plasma Plus+ The Intensive Hydrating Complex",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B08WBQW9NQ",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Perricone MD Cold Plasma Plus+ The Intensive Hydrating Complex",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Medik8",
+          "producto": "Advanced Night Restore (multiceramidas)",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Medik8 Advanced Night Restore",
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "hidraLigera",
+      "nombre": "Hidratante ligera",
+      "productos": [
+        {
+          "marca": "CeraVe",
+          "producto": "Gel-Crema Hidratante Oil Control",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0D3F5JXGR",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Round Lab",
+          "producto": "Birch Juice Moisturizing Cream",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1086574613"
+        },
+        {
+          "marca": "The Ordinary",
+          "producto": "Rice Lipids + Ectoin Microemulsion",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0G85RRNY8",
+          "amazon_us_asin": "B0G85RRNY8",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Purito SEOUL",
+          "producto": "Oat-In Calming Gel Cream",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1105145092"
+        },
+        {
+          "marca": "Centellian24",
+          "producto": "Madeca Cream Hydra Calming",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1137457047"
+        },
+        {
+          "marca": "Clinique",
+          "producto": "Dramatically Different Moisturizing Gel",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Clinique Dramatically Different Moisturizing Gel",
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "spf",
+      "nombre": "Protector solar",
+      "productos": [
+        {
+          "marca": "Beauty of Joseon",
+          "producto": "Relief Sun: Rice + Probiotics SPF50+",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1107744417"
+        },
+        {
+          "marca": "La Roche-Posay",
+          "producto": "Anthelios UVMune 400 Fluido Invisible SPF50+",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B09SLF5ZH8",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "ISDIN",
+          "producto": "Fusion Water MAGIC SPF50",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B00Z72U6JQ",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "ISDIN Fusion Water Magic SPF 50",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "SKIN1004",
+          "producto": "Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1113888108"
+        },
+        {
+          "marca": "Round Lab",
+          "producto": "Birch Juice Moisturizing Sunscreen SPF50+",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1122974582"
+        },
+        {
+          "marca": "Meisani",
+          "producto": "Aloe-lujah Sunscreen Serum SPF50+ (con ectoína)",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Meisani Aloe-lujah Sunscreen Serum SPF50",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Medik8",
+          "producto": "Advanced Day Ultimate Protect SPF50+",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Medik8 Advanced Day Ultimate Protect SPF 50",
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "spfColor",
+      "nombre": "Protector solar con color",
+      "productos": [
+        {
+          "marca": "Heliocare",
+          "producto": "360º Color Gel Oil-Free SPF50+ Beige",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B07D8TZL4Q",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "La Roche-Posay",
+          "producto": "Anthelios UVMune 400 Fluido con Color SPF50+",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B09SLGZDXH",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "ISDIN",
+          "producto": "Fusion Water MAGIC Color Medium SPF50",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B07B9KD2JF",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "ISDIN Fusion Water Color SPF 50 Medium",
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "retinoide",
+      "nombre": "Retinoide",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "Retinal 0.2% Emulsion",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0CZ5VG3L1",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "SOME BY MI",
+          "producto": "Retinol Intense Reactivating Serum",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1126717155"
+        },
+        {
+          "marca": "La Roche-Posay",
+          "producto": "Retinol B3 Sérum",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "amazon",
+          "amazon_es_asin": "B07Z9Y4M3C",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "La Roche-Posay Retinol B3 Serum",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Medik8",
+          "producto": "Crystal Retinal 1",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "farmacia"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "amazon",
+          "amazon_es_asin": "B07Y5PJ729",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Medik8 Crystal Retinal 1",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Perricone MD",
+          "producto": "High Potency Triple Retinol Renewal Serum",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0DR9VP9L9",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Perricone MD High Potency Triple Retinol Renewal Serum",
+          "yesstyle_pid": null
+        }
+      ]
+    },
+    {
+      "id": "azelaico",
+      "nombre": "Ácido azelaico",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "Azelaic Acid Suspension 10%",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0BBLZ2YBP",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Paula's Choice",
+          "producto": "10% Azelaic Acid Booster",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B09S9R72XB",
+          "amazon_us_asin": "B00V4PNAI4",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Anua",
+          "producto": "Azelaic Acid 10 Hyaluron Redness Soothing Serum",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1132449411"
+        },
+        {
+          "marca": "NINELESS",
+          "producto": "A-Control 10% Azelaic Acid Serum",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1137753389"
+        }
+      ]
+    },
+    {
+      "id": "despig",
+      "nombre": "Despigmentante",
+      "productos": [
+        {
+          "marca": "La Roche-Posay",
+          "producto": "Mela B3 Sérum",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0CM4B43DZ",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "La Roche-Posay Mela B3 Serum",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "SKIN1004",
+          "producto": "Madagascar Centella Tone Brightening Capsule Ampoule",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1107199865"
+        },
+        {
+          "marca": "The Ordinary",
+          "producto": "Azelaic Acid Suspension 10%",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0BBLZ2YBP",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Paula's Choice",
+          "producto": "CLINICAL Discoloration Repair Serum (ácido tranexámico 3 % + niacinamida 5 %)",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B09H7KRDFR",
+          "amazon_us_asin": "B092397B3V",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Anua",
+          "producto": "Niacinamide 10 + TXA 4 Serum (ácido tranexámico)",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1132942898"
+        },
+        {
+          "marca": "Cos De BAHA",
+          "producto": "TT Tranexamic Acid 10 Serum (ácido tranexámico)",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1127672081"
+        }
+      ]
+    },
+    {
+      "id": "bha",
+      "nombre": "Ácido salicílico",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "Salicylic Acid 2% Solution",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0C3PCJ6SD",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "COSRX",
+          "producto": "BHA Blackhead Power Liquid",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1052684693"
+        }
+      ]
+    },
+    {
+      "id": "contorno",
+      "nombre": "Contorno de ojos",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "Caffeine Solution 5% + EGCG",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B09N6Z61GL",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null,
+          "preocupaciones": [
+            "bolsas",
+            "ojeras"
+          ]
+        },
+        {
+          "marca": "Beauty of Joseon",
+          "producto": "Revive Eye Serum: Ginseng + Retinal",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1114255822",
+          "preocupaciones": [
+            "lineas"
+          ]
+        },
+        {
+          "marca": "ISDIN",
+          "producto": "Isdinceutics K-Ox Eyes",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "farmacia"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B01BMLQ4JQ",
+          "amazon_us_asin": "B01BMLQ4JQ",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null,
+          "preocupaciones": [
+            "ojeras",
+            "bolsas"
+          ]
+        },
+        {
+          "marca": "Elizabeth Arden",
+          "producto": "Advanced Ceramide Capsules Daily Youth Restoring Eye Serum",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B00A0JWAUE",
+          "amazon_us_asin": "B072C3KZ48",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null,
+          "preocupaciones": [
+            "lineas",
+            "bolsas"
+          ]
+        },
+        {
+          "marca": "Medik8",
+          "producto": "Crystal Retinal Ceramide Eye 3",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "farmacia"
+          ],
+          "contiene_retinoide": true,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Medik8 Crystal Retinal Ceramide Eye 3",
+          "yesstyle_pid": null,
+          "preocupaciones": [
+            "lineas"
+          ]
+        },
+        {
+          "marca": "Perricone MD",
+          "producto": "Cold Plasma Plus+ Eye",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Perricone MD Cold Plasma Plus+ Eye",
+          "yesstyle_pid": null,
+          "preocupaciones": [
+            "ojeras",
+            "bolsas",
+            "lineas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glicolico",
+      "nombre": "Ácido glicólico",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "Glycolic Acid 7% Exfoliating Toner",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B071914GGL",
+          "amazon_us_asin": "B071914GGL",
+          "amazon_us_busqueda": "The Ordinary Glycolic Acid 7% Exfoliating Toner",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "COSRX",
+          "producto": "AHA 7 Whitehead Power Liquid",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1052684699"
+        }
+      ]
+    },
+    {
+      "id": "aceite",
+      "nombre": "Aceite sellante",
+      "productos": [
+        {
+          "marca": "The Ordinary",
+          "producto": "100% Plant-Derived Squalane",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "low_cost"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0719WNNK4",
+          "amazon_us_asin": "B0719WNNK4",
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "melixir",
+          "producto": "Vegan Squalane Face Oil",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
+          "etiquetas": [
+            "coreana",
+            "low_cost",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "yesstyle",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1105002255"
+        },
+        {
+          "marca": "Clarins",
+          "producto": "Blue Orchid Face Treatment Oil",
+          "nivel_precio": 3,
+          "nivel_precio_texto": "Premium",
+          "etiquetas": [
+            "alta_gama",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": null,
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Clarins Blue Orchid Face Treatment Oil",
+          "yesstyle_pid": null
+        },
+        {
+          "marca": "Erborian",
+          "producto": "Skin Therapy Aceite-sérum de noche multiperfeccionador",
+          "nivel_precio": 2,
+          "nivel_precio_texto": "Precio medio",
+          "etiquetas": [
+            "coreana",
+            "alta_gama",
+            "lleva_perfume"
+          ],
+          "contiene_retinoide": false,
+          "tienda": "amazon",
+          "amazon_es_asin": "B0BVMM4N5P",
+          "amazon_us_asin": null,
+          "amazon_us_busqueda": "Erborian Skin Therapy Multi-Perfecting Night Oil-Serum",
+          "yesstyle_pid": null
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "limpCrema",
-   "nombre": "Limpiador suave",
-   "productos": [
-    {
-     "marca": "CeraVe",
-     "producto": "Limpiador Crema-Espuma Hidratante",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B08GCK4MYS",
-     "amazon_us_asin": "B0B33M2XLR",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Round Lab",
-     "producto": "1025 Dokdo Cleanser",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1074113181"
-    },
-    {
-     "marca": "La Roche-Posay",
-     "producto": "Toleriane Crema Limpiadora",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": null,
-     "amazon_us_asin": "B01N7T7JKJ",
-     "amazon_us_busqueda": "La Roche-Posay Toleriane Hydrating Gentle Cleanser",
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "balsamo",
-   "nombre": "Primera limpieza",
-   "productos": [
-    {
-     "marca": "Banila Co",
-     "producto": "Clean It Zero Cleansing Balm Original",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1128890370"
-    },
-    {
-     "marca": "CeraVe",
-     "producto": "Limpiador en Aceite Espumoso Hidratante",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B09CCJD53W",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "CeraVe Hydrating Foaming Oil Cleanser",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "heimish",
-     "producto": "All Clean Balm",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost",
-      "lleva_perfume"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1053102258"
-    },
-    {
-     "marca": "Anua",
-     "producto": "Heartleaf Pore Control Cleansing Oil Mild (sin perfume)",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1128989172"
-    }
-   ]
-  },
-  {
-   "id": "vitc",
-   "nombre": "Vitamina C",
-   "productos": [
-    {
-     "marca": "L'Oréal Paris",
-     "producto": "Revitalift Clinical Sérum 12% Vitamina C Pura",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0BKLWC84G",
-     "amazon_us_asin": "B0B645WSPG",
-     "amazon_us_busqueda": "L'Oreal Paris Revitalift 12% Pure Vitamin C Serum",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Dear, Klairs",
-     "producto": "Freshly Juiced Vitamin Drop",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1060708173"
-    },
-    {
-     "marca": "ISDIN",
-     "producto": "Flavo-C Ultraglican (ampollas)",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B01BMLQ19Y",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Medik8",
-     "producto": "C-Tetra",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B002KKZQ84",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "vitcSuave",
-   "nombre": "Antioxidante suave",
-   "productos": [
-    {
-     "marca": "Dear, Klairs",
-     "producto": "Freshly Juiced Vitamin Drop",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1060708173"
-    },
-    {
-     "marca": "Medik8",
-     "producto": "C-Tetra",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B002KKZQ84",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "niacin",
-   "nombre": "Niacinamida",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "Niacinamide 5% Face and Body Emulsion",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0DFYFXDDP",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Beauty of Joseon",
-     "producto": "Glow Serum: Propolis + Niacinamide",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1089210994"
-    }
-   ]
-  },
-  {
-   "id": "barrera",
-   "nombre": "Sérum de ceramidas o ectoína",
-   "productos": [
-    {
-     "marca": "9wishes",
-     "producto": "Cera Barrier Ampule (ceramidas y ectoína)",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1135172876"
-    },
-    {
-     "marca": "By Wishtrend",
-     "producto": "Ceramide Milky Ampoule",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "coreana"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1116256744"
-    },
-    {
-     "marca": "Paula's Choice",
-     "producto": "Booster 7% Ectoína",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0FJ8H7QQQ",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "The Ordinary",
-     "producto": "Soothing & Barrier Support Serum",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0CJ3CXTW6",
-     "amazon_us_asin": "B0CJ3CXTW6",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Elizabeth Arden",
-     "producto": "Advanced Ceramide Capsules Daily Youth Restoring Serum",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B06WLQWXY6",
-     "amazon_us_asin": "B06WLQWXY6",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "hidraRica",
-   "nombre": "Hidratante con ceramidas",
-   "productos": [
-    {
-     "marca": "CeraVe",
-     "producto": "Crema Hidratante",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B07CHPWFXK",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "CeraVe Moisturizing Cream 16 oz",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Round Lab",
-     "producto": "1025 Dokdo Cream",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "coreana"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1074113215"
-    },
-    {
-     "marca": "AESTURA",
-     "producto": "Atobarrier 365 Cream",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "coreana"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1128134342"
-    },
-    {
-     "marca": "ILLIYOON",
-     "producto": "Ceramide Ato Concentrate Cream",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1135298702"
-    },
-    {
-     "marca": "Dr.Jart+",
-     "producto": "Ceramidin Skin Barrier Moisturizing Cream",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "coreana"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1123469827"
-    },
-    {
-     "marca": "belif",
-     "producto": "The True Cream Moisturizing Bomb",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "coreana",
-      "lleva_perfume"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "belif The True Cream Moisturizing Bomb",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Purito SEOUL",
-     "producto": "Wonder Releaf Centella Cream Unscented",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1127264625"
-    },
-    {
-     "marca": "Sulwhasoo",
-     "producto": "Concentrated Ginseng Rejuvenating Cream Rich",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "coreana",
-      "alta_gama",
-      "lleva_perfume"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1132002357"
-    },
-    {
-     "marca": "Clinique",
-     "producto": "Dramatically Different Moisturizing Lotion+",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B004ZJQIH6",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "Clinique Dramatically Different Moisturizing Lotion+",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Elizabeth Arden",
-     "producto": "Advanced Ceramide Lift and Firm Day Cream",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama",
-      "lleva_perfume"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "Elizabeth Arden Advanced Ceramide Lift and Firm Day Cream",
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "hidraLigera",
-   "nombre": "Hidratante ligera",
-   "productos": [
-    {
-     "marca": "CeraVe",
-     "producto": "Gel-Crema Hidratante Oil Control",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost",
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0D3F5JXGR",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Round Lab",
-     "producto": "Birch Juice Moisturizing Cream",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "coreana"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1086574613"
-    },
-    {
-     "marca": "The Ordinary",
-     "producto": "Rice Lipids + Ectoin Microemulsion",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0G85RRNY8",
-     "amazon_us_asin": "B0G85RRNY8",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Purito SEOUL",
-     "producto": "Oat-In Calming Gel Cream",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1105145092"
-    },
-    {
-     "marca": "Centellian24",
-     "producto": "Madeca Cream Hydra Calming",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1137457047"
-    },
-    {
-     "marca": "Clinique",
-     "producto": "Dramatically Different Moisturizing Gel",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "Clinique Dramatically Different Moisturizing Gel",
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "spf",
-   "nombre": "Protector solar",
-   "productos": [
-    {
-     "marca": "Beauty of Joseon",
-     "producto": "Relief Sun: Rice + Probiotics SPF50+",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1107744417"
-    },
-    {
-     "marca": "La Roche-Posay",
-     "producto": "Anthelios UVMune 400 Fluido Invisible SPF50+",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B09SLF5ZH8",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "ISDIN",
-     "producto": "Fusion Water MAGIC SPF50",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B00Z72U6JQ",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "ISDIN Fusion Water Magic SPF 50",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "SKIN1004",
-     "producto": "Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1113888108"
-    },
-    {
-     "marca": "Round Lab",
-     "producto": "Birch Juice Moisturizing Sunscreen SPF50+",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1122974582"
-    },
-    {
-     "marca": "Meisani",
-     "producto": "Aloe-lujah Sunscreen Serum SPF50+ (con ectoína)",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "Meisani Aloe-lujah Sunscreen Serum SPF50",
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "spfColor",
-   "nombre": "Protector solar con color",
-   "productos": [
-    {
-     "marca": "Heliocare",
-     "producto": "360º Color Gel Oil-Free SPF50+ Beige",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B07D8TZL4Q",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "La Roche-Posay",
-     "producto": "Anthelios UVMune 400 Fluido con Color SPF50+",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B09SLGZDXH",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "ISDIN",
-     "producto": "Fusion Water MAGIC Color Medium SPF50",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B07B9KD2JF",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "ISDIN Fusion Water Color SPF 50 Medium",
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "retinoide",
-   "nombre": "Retinoide",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "Retinal 0.2% Emulsion",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": true,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0CZ5VG3L1",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "SOME BY MI",
-     "producto": "Retinol Intense Reactivating Serum",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": true,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1126717155"
-    },
-    {
-     "marca": "La Roche-Posay",
-     "producto": "Retinol B3 Sérum",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": true,
-     "tienda": "amazon",
-     "amazon_es_asin": "B07Z9Y4M3C",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "La Roche-Posay Retinol B3 Serum",
-     "yesstyle_pid": null
-    }
-   ]
-  },
-  {
-   "id": "azelaico",
-   "nombre": "Ácido azelaico",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "Azelaic Acid Suspension 10%",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0BBLZ2YBP",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Paula's Choice",
-     "producto": "10% Azelaic Acid Booster",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B09S9R72XB",
-     "amazon_us_asin": "B00V4PNAI4",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Anua",
-     "producto": "Azelaic Acid 10 Hyaluron Redness Soothing Serum",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1132449411"
-    },
-    {
-     "marca": "NINELESS",
-     "producto": "A-Control 10% Azelaic Acid Serum",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1137753389"
-    }
-   ]
-  },
-  {
-   "id": "despig",
-   "nombre": "Despigmentante",
-   "productos": [
-    {
-     "marca": "La Roche-Posay",
-     "producto": "Mela B3 Sérum",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": true,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0CM4B43DZ",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "La Roche-Posay Mela B3 Serum",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "SKIN1004",
-     "producto": "Madagascar Centella Tone Brightening Capsule Ampoule",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1107199865"
-    },
-    {
-     "marca": "The Ordinary",
-     "producto": "Azelaic Acid Suspension 10%",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0BBLZ2YBP",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Paula's Choice",
-     "producto": "CLINICAL Discoloration Repair Serum (ácido tranexámico 3 % + niacinamida 5 %)",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B09H7KRDFR",
-     "amazon_us_asin": "B092397B3V",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "Anua",
-     "producto": "Niacinamide 10 + TXA 4 Serum (ácido tranexámico)",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1132942898"
-    },
-    {
-     "marca": "Cos De BAHA",
-     "producto": "TT Tranexamic Acid 10 Serum (ácido tranexámico)",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1127672081"
-    }
-   ]
-  },
-  {
-   "id": "bha",
-   "nombre": "Ácido salicílico",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "Salicylic Acid 2% Solution",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0C3PCJ6SD",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "COSRX",
-     "producto": "BHA Blackhead Power Liquid",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1052684693"
-    }
-   ]
-  },
-  {
-   "id": "contorno",
-   "nombre": "Contorno de ojos",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "Caffeine Solution 5% + EGCG",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B09N6Z61GL",
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null,
-     "preocupaciones": [
-      "bolsas",
-      "ojeras"
-     ]
-    },
-    {
-     "marca": "Beauty of Joseon",
-     "producto": "Revive Eye Serum: Ginseng + Retinal",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana"
-     ],
-     "contiene_retinoide": true,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1114255822",
-     "preocupaciones": [
-      "lineas"
-     ]
-    },
-    {
-     "marca": "ISDIN",
-     "producto": "Isdinceutics K-Ox Eyes",
-     "nivel_precio": 2,
-     "nivel_precio_texto": "Precio medio",
-     "etiquetas": [
-      "farmacia"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B01BMLQ4JQ",
-     "amazon_us_asin": "B01BMLQ4JQ",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null,
-     "preocupaciones": [
-      "ojeras",
-      "bolsas"
-     ]
-    },
-    {
-     "marca": "Elizabeth Arden",
-     "producto": "Advanced Ceramide Capsules Daily Youth Restoring Eye Serum",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B00A0JWAUE",
-     "amazon_us_asin": "B072C3KZ48",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null,
-     "preocupaciones": [
-      "lineas",
-      "bolsas"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "glicolico",
-   "nombre": "Ácido glicólico",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "Glycolic Acid 7% Exfoliating Toner",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B071914GGL",
-     "amazon_us_asin": "B071914GGL",
-     "amazon_us_busqueda": "The Ordinary Glycolic Acid 7% Exfoliating Toner",
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "COSRX",
-     "producto": "AHA 7 Whitehead Power Liquid",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1052684699"
-    }
-   ]
-  },
-  {
-   "id": "aceite",
-   "nombre": "Aceite sellante",
-   "productos": [
-    {
-     "marca": "The Ordinary",
-     "producto": "100% Plant-Derived Squalane",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "low_cost"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": "B0719WNNK4",
-     "amazon_us_asin": "B0719WNNK4",
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": null
-    },
-    {
-     "marca": "melixir",
-     "producto": "Vegan Squalane Face Oil",
-     "nivel_precio": 1,
-     "nivel_precio_texto": "Económico",
-     "etiquetas": [
-      "coreana",
-      "low_cost",
-      "lleva_perfume"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "yesstyle",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": null,
-     "yesstyle_pid": "1105002255"
-    },
-    {
-     "marca": "Clarins",
-     "producto": "Blue Orchid Face Treatment Oil",
-     "nivel_precio": 3,
-     "nivel_precio_texto": "Premium",
-     "etiquetas": [
-      "alta_gama",
-      "lleva_perfume"
-     ],
-     "contiene_retinoide": false,
-     "tienda": "amazon",
-     "amazon_es_asin": null,
-     "amazon_us_asin": null,
-     "amazon_us_busqueda": "Clarins Blue Orchid Face Treatment Oil",
-     "yesstyle_pid": null
-    }
-   ]
-  }
- ]
+  ]
 }

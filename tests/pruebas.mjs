@@ -123,7 +123,10 @@ const res8=await pg.evaluate(()=>{
   S.a.cos=[lab('cos','Coreana')];S.a.pres=0;const P2=plan();
   out.push(['Solo coreana y presupuesto bajo: hidratantes coreanas económicas',[...P2.am,...P2.pm].filter(x=>/hidra/.test(x.cat)).every(x=>x.pk.length&&x.pk.every(p=>p.c.includes('co')&&p.t<=1))]);
   out.push(['Hidratantes: más opciones coreanas y de alta gama',prodList('hidraRica').filter(p=>p.c.includes('co')).length>=6&&prodList('hidraRica').some(p=>p.b==='Clinique')&&prodList('hidraRica').some(p=>p.b==='Elizabeth Arden')&&prodList('hidraLigera').some(p=>/Purito/.test(p.b))]);
-  out.push(['Protector de Meisani con ectoína en el catálogo',prodList('spf').some(p=>p.b==='Meisani')]);}
+  out.push(['Protector de Meisani con ectoína en el catálogo',prodList('spf').some(p=>p.b==='Meisani')]);
+  out.push(['Aceite de Erborian en el catálogo',prodList('aceite').some(p=>p.b==='Erborian')]);
+  out.push(['Perricone MD y Medik8 en alta gama',['hidraRica','retinoide','contorno'].every(k=>prodList(k).some(p=>p.b==='Perricone MD'))&&['retinoide','spf','contorno'].every(k=>prodList(k).some(p=>p.b==='Medik8'))]);
+  out.push(['Retinoides nuevos marcados como retinoide',[...prodList('retinoide'),...prodList('contorno')].filter(p=>/Retinal|Retinol/.test(p.n)).every(p=>p.ret)]);}
  {loadSample();S.a.pasos=2;S.a.estado=[qq('estado').o.indexOf('Ojeras o bolsas')];const P=plan();const ids=P.pm.map(x=>x.id);
   out.push(['Contorno de ojos antes de los sérums de noche',ids.indexOf('pm4')>=0&&ids.indexOf('pm4')<ids.indexOf('pm2')]);
   out.push(['Piel madura con rutina completa: aceite sellante como último paso',ids[ids.length-1]==='pm6'&&P.pm.find(x=>x.id==='pm6').pk.length>0&&P.pm.find(x=>x.id==='pm6').ev==='38312314']);
