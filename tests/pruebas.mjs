@@ -124,6 +124,7 @@ const res8=await pg.evaluate(()=>{
   out.push(['Solo coreana y presupuesto bajo: hidratantes coreanas económicas',[...P2.am,...P2.pm].filter(x=>/hidra/.test(x.cat)).every(x=>x.pk.length&&x.pk.every(p=>p.c.includes('co')&&p.t<=1))]);
   out.push(['Hidratantes: más opciones coreanas y de alta gama',prodList('hidraRica').filter(p=>p.c.includes('co')).length>=6&&prodList('hidraRica').some(p=>p.b==='Clinique')&&prodList('hidraRica').some(p=>p.b==='Elizabeth Arden')&&prodList('hidraLigera').some(p=>/Purito/.test(p.b))]);
   out.push(['Protector de Meisani con ectoína en el catálogo',prodList('spf').some(p=>p.b==='Meisani')]);
+  out.push(['Tarrito azul: Pyunkang Yul Nutrition Cream en hidratantes',prodList('hidraRica').some(p=>p.b==='Pyunkang Yul')&&!prodList('hidraRica').some(p=>p.b==='belif')]);
   out.push(['Aceite de Erborian en el catálogo',prodList('aceite').some(p=>p.b==='Erborian')]);
   out.push(['Perricone MD y Medik8 en alta gama',['hidraRica','retinoide','contorno'].every(k=>prodList(k).some(p=>p.b==='Perricone MD'))&&['retinoide','spf','contorno'].every(k=>prodList(k).some(p=>p.b==='Medik8'))]);
   out.push(['Retinoides nuevos marcados como retinoide',[...prodList('retinoide'),...prodList('contorno')].filter(p=>/Retinal|Retinol/.test(p.n)).every(p=>p.ret)]);}

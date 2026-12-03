@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02b",
+  "version": "2026-12-03",
   "aprobado_por_caty": true,
   "reglas": {
     "marcas_excluidas": [
@@ -529,20 +529,20 @@
           "yesstyle_pid": "1123469827"
         },
         {
-          "marca": "belif",
-          "producto": "The True Cream Moisturizing Bomb",
-          "nivel_precio": 2,
-          "nivel_precio_texto": "Precio medio",
+          "marca": "Pyunkang Yul",
+          "producto": "Nutrition Cream",
+          "nivel_precio": 1,
+          "nivel_precio_texto": "Económico",
           "etiquetas": [
             "coreana",
-            "lleva_perfume"
+            "low_cost"
           ],
           "contiene_retinoide": false,
-          "tienda": "amazon",
+          "tienda": "yesstyle",
           "amazon_es_asin": null,
           "amazon_us_asin": null,
-          "amazon_us_busqueda": "belif The True Cream Moisturizing Bomb",
-          "yesstyle_pid": null
+          "amazon_us_busqueda": null,
+          "yesstyle_pid": "1060395500"
         },
         {
           "marca": "Purito SEOUL",

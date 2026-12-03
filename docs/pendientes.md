@@ -75,10 +75,10 @@
 - [x] QR definitivo (1/12): `docs/qr/` (imprimir 20×25 cm a 300 ppp, historia de Instagram, QR solo en PNG y SVG). Comprobado que se lee.
 - [x] Amazon: web de la app añadida en las cuentas de España y EE. UU. (Caty, 1/12).
 - [x] Cuestionario más claro (2/12, por comentarios de una amiga: «unas se quedan colgadas y otras pasan rápido»): aviso «Puedes marcar varias. Luego pulsa Siguiente», «Ninguna» avanza sola, «Tu día a día» dice cuántas faltan y baja sola a la siguiente, las de texto opcional dicen «Saltar», y un doble toque ya no salta la pregunta siguiente. Sin cambios en preguntas ni opciones (Caty: la de enfermedades se queda igual).
-- [x] Correcciones de Caty (2/12): las preferencias de cosmética mandan (si solo un producto encaja, se muestra uno); más hidratantes coreanas y de alta gama (belif Moisturizing Bomb, Purito, Centellian24 Hydra Calming, Sulwhasoo, Clinique, Elizabeth Arden); contorno de ojos antes de los sérums; paso «Aceite sellante» en pieles maduras (40+ o peri/menopausia, no grasas) con rutina de 6 o más pasos (PubMed 38312314, 29280987); protector Meisani Aloe-lujah con ectoína.
+- [x] Correcciones de Caty (2/12): las preferencias de cosmética mandan (si solo un producto encaja, se muestra uno); más hidratantes coreanas y de alta gama (Purito, Centellian24 Hydra Calming, Sulwhasoo, Clinique, Elizabeth Arden); contorno de ojos antes de los sérums; paso «Aceite sellante» en pieles maduras (40+ o peri/menopausia, no grasas) con rutina de 6 o más pasos (PubMed 38312314, 29280987); protector Meisani Aloe-lujah con ectoína.
 - [x] Caty (2/12): aceite Erborian Skin Therapy; alta gama de Perricone MD (Cold Plasma Plus+ Intensive, Triple Retinol, CCC+ Ferulic, Cold Plasma Plus+ Eye) y Medik8 (Advanced Night Restore, Advanced Day Ultimate Protect SPF50+, Crystal Retinal 1, Crystal Retinal Ceramide Eye 3). No se añadieron protectores FPS 30 (la Tinted de Perricone, Advanced Day Total Protect) porque el paso pide FPS 50, ni el tónico DMAE.
-- [ ] Caty: confirmar si el «tarrito azul» es belif The True Cream Moisturizing Bomb.
-- [ ] Sin enlace directo (van por búsqueda): belif Moisturizing Bomb, Clinique DD Gel, Elizabeth Arden Lift and Firm Day Cream, Clarins Blue Orchid, Meisani Aloe-lujah (comprobar que Meisani está en Amazon).
+- [x] El «tarrito azul» es la Pyunkang Yul Nutrition Cream (Caty, 3/12): sustituye a la belif, que era una suposición.
+- [ ] Sin enlace directo (van por búsqueda): Clinique DD Gel, Elizabeth Arden Lift and Firm Day Cream, Clarins Blue Orchid, Meisani Aloe-lujah (comprobar que Meisani está en Amazon).
 - [ ] La Madeca Cream Time Reverse de Centellian24 lleva retinol: no se añadió como hidratante. Si Caty la quiere, habría que tratarla como retinoide.
 - [ ] Lanzamiento.
 
