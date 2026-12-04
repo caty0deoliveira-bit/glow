@@ -70,7 +70,8 @@
 - [x] Limpieza automática del contador de uso a los 2 años, aprobada por Caty (30/11): tarea `glow-limpieza-uso` en Supabase.
 - [x] 10 invitaciones nuevas de un solo uso (AMIGA-…, 7 días de Glow Esencial, se pueden abrir hasta el 14/12). La de la primera tanda ya está agotada (10 de 10).
 - [x] Invitación AMIGA-7THAK7 (3/12): un solo uso, 15 días de Glow Esencial, se puede abrir hasta el 18/12.
-- [ ] Packs de 3 y 6 meses: propuesta enviada a Caty (3/12), esperando que confirme porcentajes antes de crear precios en Stripe.
+- [x] Packs (4/12, aprobados por Caty): 3 meses −15 % (Esencial 25,50 €, Caty 38,25 €) y 6 meses −25 % (Esencial 45 €, Caty 67,50 €). Precios recurrentes en los mismos productos, IVA incluido; 4 enlaces nuevos (Esencial con Managed Payments, Caty sin). GLOW20 vale en el primer pago de cualquier plan hasta el 12/12 (cupón renombrado «GLOW20 · 20 % en el primer pago»). Webhook redesplegado con los 4 enlaces. Selector Mensual/3/6 meses en la app; condiciones legales y tabla de IVA actualizadas.
+- [x] Al duplicar enlaces en Stripe se crearon 6 productos «(Copy) Glow…» sin uso: archivados el 4/12 (no se borran).
 - [x] Opiniones con perfil básico (sexo, rango de edad, país, tipo de piel, plan, pasos, presupuesto; nombre y email si los dejó), desmarcable. Panel: columna «Quién» y filtros por sexo. Migración `005_opiniones_perfil.sql` aplicada.
 - [x] Cuestionario de hombres más corto (30/11, Caty lo dejó a mi criterio): fuera plazo, productos concretos, tipo de cosmética y «¿algo más?». Se mantiene «Tu día a día» (consejos de tabaco y sueño con evidencia). 30 → 26 pantallas como máximo.
 - [ ] Revisión de los textos por una abogada. Decisiones a confirmar: desistimiento con devolución íntegra en 14 días, edad mínima 18 años.

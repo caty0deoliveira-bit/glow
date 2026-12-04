@@ -19,6 +19,7 @@ db = mem(); b = sesion('plink_1Ug2WlLoa4hwHC4QJ9xHVyQC');
 await atender(req(b, firmar(b)), S, db); ok('Glow con Caty: plan caty', db.filas.get('sub_1')?.plan === 'caty');
 const c = JSON.stringify({ id: 'evt_c', type: 'customer.subscription.deleted', data: { object: { id: 'sub_1', status: 'canceled' } } });
 await atender(req(c, firmar(c)), S, db); ok('Cancelación: estado canceled', db.filas.get('sub_1')?.estado === 'canceled');
+for (const [pl, plan, n] of [['plink_1UioGhLoa4hwHC4QK8SUhn0j','esencial','Esencial 3 meses'],['plink_1UioHgLoa4hwHC4QJtlboAc6','esencial','Esencial 6 meses'],['plink_1UioJ8Loa4hwHC4QcpdQxem8','caty','Glow con Caty 3 meses'],['plink_1UioJfLoa4hwHC4QEuAEeMa1','caty','Glow con Caty 6 meses']]) { db = mem(); b = sesion(pl); await atender(req(b, firmar(b)), S, db); ok('Pack '+n+' activa el plan '+plan, db.filas.get('sub_1')?.plan === plan); }
 db = mem(); b = sesion('plink_1QnGJGLoa4hwHC4QBPuYNSOZ'); await atender(req(b, firmar(b)), S, db); ok('Ignora otros productos de Caty', db.filas.size === 0);
 db = mem(); b = sesion('plink_1Ug2IuLoa4hwHC4QM3oZySim', { client_reference_id: "x'; drop table" }); await atender(req(b, firmar(b)), S, db); ok('client_reference_id raro no se usa', db.filas.get('sub_1')?.user_id === null);
 ok('Pago único se ignora', operacion({ type: 'checkout.session.completed', data: { object: { mode: 'payment', payment_link: 'plink_1Ug2IuLoa4hwHC4QM3oZySim' } } }) === null);

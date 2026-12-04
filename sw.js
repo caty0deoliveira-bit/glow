@@ -1,6 +1,6 @@
 /* Glow by Caty: funciona sin conexión.
    Sube la versión cada vez que cambies la app para que todas reciban la nueva. */
-const VERSION = 'glow-v1.9.2';
+const VERSION = 'glow-v1.10.0';
 const SHELL = [
   './', 'index.html', 'manifest.json',
   'assets/icon-180.png', 'assets/icon-512.png', 'legal.html',

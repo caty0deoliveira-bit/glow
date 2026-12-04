@@ -149,6 +149,14 @@ const res2=[['Sin pagar: rutina bloqueada y sin productos',r2.lock&&!r2.comprar]
 await pg.click('[data-act="buy"][data-arg="esencial"]');await pg.waitForTimeout(1500);
 res2.push(['Pagar abre Stripe con el id de la usuaria',!!pagoURL&&pagoURL.startsWith('https://buy.stripe.com/5kQaEY2Iu0OgcMf4oF53O03?client_reference_id='+UID)]);
 res2.push(['GLOW20: el pago lleva el código solo mientras dura la promoción',pagoURL.includes('prefilled_promo_code=GLOW20')===(Date.now()<=Date.parse('2026-12-12T23:59:59+01:00'))]);
+{await pg.goto(URL);await pg.waitForFunction(()=>Q.length>0);await pg.evaluate(()=>{loadSample();S.tab='rutina';save();render(true)});
+ const r=await pg.evaluate(()=>{S.periodo=6;save();plansSheet();const t=document.querySelector('#sheet').innerText;closeSheet();S.periodo=1;save();return t});
+ res2.push(['Packs: el selector muestra 45 € cada 6 meses y 67,50 € en Glow con Caty',r.includes('45 €')&&r.includes('67,50 €')&&r.includes('cada 6 meses')&&r.includes('ahorras 15 €')]);
+ const links=await pg.evaluate(()=>[PAY.esencial[3],PAY.esencial[6],PAY.caty[3],PAY.caty[6]]);
+ res2.push(['Packs: cuatro enlaces de pago de Stripe distintos',links.every(l=>/^https:\/\/buy\.stripe\.com\/\w+$/.test(l))&&new Set(links).size===4]);
+ pagoURL=null;await pg.evaluate(()=>{S.periodo=6;save();render(true)});await pg.click('[data-act="buy"][data-arg="caty"]');await pg.waitForTimeout(1500);
+ res2.push(['Packs: Glow con Caty 6 meses abre su enlace con el id y GLOW20',!!pagoURL&&pagoURL.startsWith(links[3]+'?client_reference_id='+UID)&&pagoURL.includes('prefilled_promo_code=GLOW20')===(Date.now()<=Date.parse('2026-12-12T23:59:59+01:00'))]);
+ await pg.goto(URL);await pg.waitForFunction(()=>Q.length>0);await pg.evaluate(()=>{S.periodo=1;save()});}
 filas=[{plan:'esencial',estado:'active'}];
 await pg.goto(URL+'?pago=esencial');await pg.waitForFunction(()=>Q.length>0);
 const vuelto=await pg.waitForFunction(()=>S.plan==='esencial',null,{timeout:8000}).then(()=>true).catch(()=>false);

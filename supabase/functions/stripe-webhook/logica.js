@@ -4,6 +4,10 @@
 export const PLANES_POR_ENLACE = {
   plink_1Ug2IuLoa4hwHC4QM3oZySim: 'esencial', // Glow Esencial, 10 €/mes (Managed Payments)
   plink_1Ug2WlLoa4hwHC4QJ9xHVyQC: 'caty',     // Glow con Caty, 15 €/mes (Stripe normal)
+  plink_1UioGhLoa4hwHC4QK8SUhn0j: 'esencial', // Glow Esencial, pack 3 meses 25,50 € (Managed Payments)
+  plink_1UioHgLoa4hwHC4QJtlboAc6: 'esencial', // Glow Esencial, pack 6 meses 45 € (Managed Payments)
+  plink_1UioJ8Loa4hwHC4QcpdQxem8: 'caty',     // Glow con Caty, pack 3 meses 38,25 € (Stripe normal)
+  plink_1UioJfLoa4hwHC4QEuAEeMa1: 'caty',     // Glow con Caty, pack 6 meses 67,50 € (Stripe normal)
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const enc = new TextEncoder();

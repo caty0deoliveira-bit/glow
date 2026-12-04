@@ -10,6 +10,7 @@
 ## Datos
 - Supabase: proyecto `glow` (`pzucpyzggotcedvpghli`), Frankfurt. Clave pública en `index.html` (segura con RLS).
 - Enlaces de pago: Glow Esencial `plink_1Ug2IuLoa4hwHC4QM3oZySim` (Managed Payments), Glow con Caty `plink_1Ug2WlLoa4hwHC4QJ9xHVyQC` (Stripe normal).
+- Packs (4/12/2026): Esencial 3 meses `plink_1UioGhLoa4hwHC4QK8SUhn0j`, 6 meses `plink_1UioHgLoa4hwHC4QJtlboAc6` (Managed Payments); Glow con Caty 3 meses `plink_1UioJ8Loa4hwHC4QcpdQxem8`, 6 meses `plink_1UioJfLoa4hwHC4QEuAEeMa1` (Stripe normal). Si se crea otro enlace, hay que añadirlo a `PLANES_POR_ENLACE` en el webhook (repo y función desplegada en Supabase).
 - Destino de webhook en Stripe: «Glow app (Supabase)», `we_1UgKeFLoa4hwHC4QnSCI8Qgz`.
 - Portal: https://billing.stripe.com/p/login/00weVe96SbsU6nR2gx53O00
 - Secreto `STRIPE_WEBHOOK_SECRET`: lo pega Caty en Supabase → Edge Functions → Secrets. Nunca en el repo.

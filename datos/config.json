@@ -56,7 +56,21 @@
         "Rutina completa",
         "2 productos por paso",
         "Asistente de seguimiento a los 2 días"
-      ]
+      ],
+      "packs": {
+        "3_meses": {
+          "precio_eur": 25.5,
+          "descuento": "15 %",
+          "stripe_payment_link": "https://buy.stripe.com/eVq9AUgzk8gI5jNf3j53O05",
+          "plink": "plink_1UioGhLoa4hwHC4QK8SUhn0j"
+        },
+        "6_meses": {
+          "precio_eur": 45,
+          "descuento": "25 %",
+          "stripe_payment_link": "https://buy.stripe.com/8x23cwdn840sfYr1ct53O06",
+          "plink": "plink_1UioHgLoa4hwHC4QJtlboAc6"
+        }
+      }
     },
     "con_caty": {
       "nombre": "Glow con Caty",
@@ -68,7 +82,21 @@
         "Todo Glow Esencial",
         "Chat con Caty, respuesta en menos de 48 h",
         "Hasta 10 mensajes al mes"
-      ]
+      ],
+      "packs": {
+        "3_meses": {
+          "precio_eur": 38.25,
+          "descuento": "15 %",
+          "stripe_payment_link": "https://buy.stripe.com/5kQ00k1EqfJa8vZ4oF53O07",
+          "plink": "plink_1UioJ8Loa4hwHC4QcpdQxem8"
+        },
+        "6_meses": {
+          "precio_eur": 67.5,
+          "descuento": "25 %",
+          "stripe_payment_link": "https://buy.stripe.com/7sY00kaaWbsUh2v08p53O08",
+          "plink": "plink_1UioJfLoa4hwHC4QEuAEeMa1"
+        }
+      }
     },
     "sesion_1a1": "Eliminada para el piloto. No implementar."
   },
@@ -79,7 +107,8 @@
       "Recopilar nombre",
       "Códigos promocionales"
     ],
-    "pendiente": "Configurar redirección tras el pago a la app y webhooks."
+    "pendiente": "Configurar redirección tras el pago a la app y webhooks.",
+    "packs": "Creados el 4/12/2026 con aprobación de Caty: precios recurrentes cada 3 y 6 meses en los mismos productos, IVA incluido. Esencial con Managed Payments; Glow con Caty sin Managed Payments."
   },
   "chat": {
     "limite_mensajes_mes": 10,
@@ -93,14 +122,14 @@
   "promociones": [
     {
       "codigo": "GLOW20",
-      "descuento": "20 % solo el primer mes",
+      "descuento": "20 % en el primer pago (mes o pack de 3 o 6 meses)",
       "planes": [
         "Glow Esencial",
         "Glow con Caty"
       ],
       "valido_hasta": "2026-12-12 23:59 (Madrid; alargado el 1/12, cupón nuevo con el mismo código)",
       "creado": "2026-11-28, aprobado por Caty",
-      "stripe": "Cupón restringido a los dos productos Glow; «Permitir códigos promocionales» activado en los dos enlaces de pago (Managed Payments sin cambios)."
+      "stripe": "Cupón restringido a los dos productos Glow; «Permitir códigos promocionales» activado en los dos enlaces de pago (Managed Payments sin cambios). Desde el 4/12 el cupón se llama «GLOW20 · 20 % en el primer pago» y vale también en los packs (duración: una sola factura)."
     }
   ]
 }

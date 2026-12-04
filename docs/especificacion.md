@@ -137,3 +137,7 @@ A petición de Caty se añadieron limpiadores, sérums de ceramidas y ectoína, 
 - Selección de productos: con preferencias de cosmética marcadas, solo entran productos con alguna de ellas y dentro del presupuesto; si solo uno encaja, se muestra uno.
 - Rutina de noche: el contorno de ojos va justo después de la limpieza, antes de los sérums (indicación de Caty como farmacéutica).
 - Nuevo paso `pm6` «Aceite sellante» (categoría `aceite`) al final de la noche si la rutina es de 6 o más pasos, la piel no es grasa y la usuaria tiene 40 años o más o está en peri/menopausia. Evidencia: PubMed 38312314 y 29280987.
+
+### Cambio 4/12/2026: packs de 3 y 6 meses
+- Glow Esencial: 10 €/mes, 25,50 € cada 3 meses (−15 %), 45 € cada 6 meses (−25 %). Glow con Caty: 15 €/mes, 38,25 € cada 3 meses, 67,50 € cada 6 meses. Se renuevan al mismo precio; en Glow con Caty el límite sigue siendo 10 mensajes al mes, sin acumular.
+- La pantalla de planes tiene un selector Mensual / 3 meses / 6 meses; cada combinación abre su enlace de pago con `client_reference_id` y, mientras dure, `prefilled_promo_code=GLOW20` (20 % en el primer pago, hasta el 12/12/2026).
