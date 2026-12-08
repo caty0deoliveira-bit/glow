@@ -233,7 +233,7 @@ textarea.field{min-height:140px;resize:vertical}
 .price{text-align:right;white-space:nowrap}
 .price b{font-size:28px;font-weight:600;letter-spacing:-.02em}
 .price span{font-size:13px;color:var(--muted);margin-left:2px}
-.promo .promo-ayuda{display:block;margin-top:8px;font-size:13px}.pdet{display:block;font-size:13px;color:var(--muted);margin:-4px 0 10px;text-align:right}.pdet b{color:var(--ink)}.plan .pdet+.pdet{margin-top:-8px}
+.promo .promo-ayuda{display:block;margin-top:8px;font-size:13px}.testi blockquote{margin:12px 0 0;font-size:14px;line-height:1.5}.testi cite{display:block;margin-top:4px;font-size:12px;font-style:normal;color:var(--muted)}.pdet{display:block;font-size:13px;color:var(--muted);margin:-4px 0 10px;text-align:right}.pdet b{color:var(--ink)}.plan .pdet+.pdet{margin-top:-8px}
 .feats{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:15px}
 .feats li{display:grid;grid-template-columns:18px 1fr;gap:8px}
 .feats li::before{content:"";width:10px;height:6px;border:solid var(--taupe);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-top:7px}
@@ -367,7 +367,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.10.1';
+const VER='1.11';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -702,6 +702,9 @@ function precioPlan(k){const m=periodo(),t=PRECIO[k][m],ahorro=PLANS[k].p*m-t;
  const promo=promoActiva()?`<small class="pdet promo-t">Con ${PROMO.codigo}, el primer pago: <b>${eur(t*.8)}</b></small>`:'';
  return`<div class="plan-h"><h2>${PLANS[k].n}</h2><div class="price"><b>${eur(t)}</b><span>${cada}</span></div></div>${det}${promo}`}
 function plansHtml(){const m=periodo();return`<div class="seg glass" role="group" aria-label="Cada cuánto pagas">${[[1,'Mensual'],[3,'3 meses −15 %'],[6,'6 meses −25 %']].map(([n,l])=>`<button aria-pressed="${m===n}" data-act="periodo" data-arg="${n}">${l}</button>`).join('')}</div>
+<section class="card glass testi"><div class="rhead"><h2>Lo que dicen las primeras testers</h2><small>★★★★★ 5/5</small></div>
+ <blockquote>«Me ha encantado, todo un acierto. […] El tiempo empleado es bastante corto. Lo recomiendo ampliamente.»<cite>Tester de Glow</cite></blockquote>
+ <blockquote>«Está muy completo, me gustó y la información sirve para seguir mejorando tu cuidado de la piel.»<cite>Tester de Glow, 35-44 años</cite></blockquote></section>
 ${promoActiva()?`<div class="promo glass"><b>Código ${PROMO.codigo}: 20 % de descuento en tu primer pago</b><span>Hasta el sábado 12 de diciembre, también en los packs: 6 meses de Glow Esencial por ${eur(PRECIO.esencial[6]*.8)} (${eur(PRECIO.esencial[6]*.8/6)} al mes). Ya va puesto en la página de pago. En las renovaciones se paga el precio normal.</span><span class="promo-ayuda"><b>¿No ves el 20 % en la página de pago?</b> Pulsa «Añadir código» y escribe <b>${PROMO.codigo}</b> (al pulsar «Elegir» lo copiamos por ti, solo tienes que pegarlo).</span></div>`:''}
 <section class="card glass plan">${precioPlan('esencial')}
  <ul class="feats"><li>Tu rutina completa de mañana y noche</li><li>2 productos recomendados por paso, según tu presupuesto</li><li>Seguimiento del asistente de Caty</li><li>Nuevas fotos y simulación cuando quieras</li></ul>
@@ -818,12 +821,16 @@ function prodCard(p,i,sid){
 
 function vRut(P){
  if(paid()&&!S.rutinaAt){S.rutinaAt=Date.now();save();actualizarAviso()}
- if(!paid())return`<h1 class="page-title">Tu rutina</h1>
-<section class="card glass lockhero">${I.lock}<h2>Tu rutina está lista</h2>
- <div class="stat"><div><b>${P.am.length}</b><small>pasos de mañana</small></div><div><b>${P.pm.length}</b><small>pasos de noche</small></div><div><b>${P.nProd}</b><small>productos</small></div></div>
- <p class="fine">Elige un plan para ver tu rutina completa, los productos que Caty recomienda para ti y el seguimiento.</p></section>${plansHtml()}`;
- const L=(a)=>`<ol class="steps">${a.map((s,i)=>`<li><span class="n ${S.have[s.id]?'done':''}">${i+1}</span><div><b class="st">${s.p}</b><p>${s.t}</p><span class="why">${s.w}${ev(s.ev)}</span>
+ const L=(a,n0=0)=>`<ol class="steps">${a.map((s,i)=>`<li><span class="n ${S.have[s.id]?'done':''}">${i+1+n0}</span><div><b class="st">${s.p}</b><p>${s.t}</p><span class="why">${s.w}${ev(s.ev)}</span>
  ${s.pk.length?`<div class="prods">${s.pk.map((p,i)=>prodCard(p,i,s.id)).join('')}</div><button class="have" aria-pressed="${!!S.have[s.id]}" data-act="have" data-arg="${s.id}">${S.have[s.id]?'Ya lo tengo':'Marcar como conseguido'}</button>`:''}</div></li>`).join('')}</ol>`;
+ if(!paid()){const lim=P.am.find(s=>s.id==='am1')||P.am[0],resto=P.am.length+P.pm.length-1;
+  return`<h1 class="page-title">Tu rutina</h1>
+<div class="signoff">${avatar}<p>Este paso es un regalo para que veas cómo es tu rutina: hecha para tu piel ${P.A.map(x=>x.L).join('')}.</p></div>
+${lim?`<section class="card glass"><div class="rhead"><h2>Mañana · paso 1 gratis</h2><small>de ${P.am.length}</small></div>${L([lim])}</section>`:''}
+<section class="card glass lockhero">${I.lock}<h2>Desbloquea tu rutina completa</h2>
+ <div class="stat"><div><b>${resto}</b><small>pasos más, mañana y noche</small></div><div><b>${P.nProd}</b><small>productos para ti</small></div><div><b>2</b><small>opciones por paso</small></div></div>
+ <p class="fine">Elige un plan para ver todos tus pasos, los productos que Caty recomienda para ti y el seguimiento.</p></section>${plansHtml()}
+<p class="fine" style="margin-top:12px">En calidad de Afiliada de Amazon, Caty obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los enlaces de YesStyle también son de afiliada.</p>`}
  return`<h1 class="page-title">Tu rutina</h1>
 <div class="signoff">${avatar}<p>Rutina creada para tu piel ${P.A.map(x=>x.L).join('')} con el método de Caty De Oliveira, farmacéutica.</p></div>
 <section class="card glass"><div class="rhead"><h2>Mañana</h2><small>${P.am.length} pasos</small></div>${L(P.am)}</section>
