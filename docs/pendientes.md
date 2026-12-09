@@ -74,6 +74,7 @@
 - [x] Al duplicar enlaces en Stripe se crearon 6 productos «(Copy) Glow…» sin uso: archivados el 4/12 (no se borran).
 - [x] 8/12: algunas clientas llegaron a la página de pago sin el descuento GLOW20 aplicado (sesión del 6/12 a 67,50 € en vez de 54 €). Aviso en la pantalla de planes para escribir GLOW20 en «Añadir código» y el código se copia al pulsar «Elegir» (v1.10.1).
 - [x] 8/12 (aprobado por Caty): sin pagar se ve gratis el paso 1 de la mañana (limpieza) con sus productos; el resto bloqueado. Opiniones de las primeras testers (5/5) en la pantalla de planes, sin nombres (v1.11).
+- [x] 9/12: la rutina de ejemplo ya no enseña ningún paso ni producto a quien no paga; invita a hacer el test (el paso gratis solo sale con el test propio). Botón «Ver un ejemplo» (v1.11.1).
 - [ ] Investigar por qué el código precargado no se aplica en algunos móviles (¿navegador de Instagram?).
 - [x] Opiniones con perfil básico (sexo, rango de edad, país, tipo de piel, plan, pasos, presupuesto; nombre y email si los dejó), desmarcable. Panel: columna «Quién» y filtros por sexo. Migración `005_opiniones_perfil.sql` aplicada.
 - [x] Cuestionario de hombres más corto (30/11, Caty lo dejó a mi criterio): fuera plazo, productos concretos, tipo de cosmética y «¿algo más?». Se mantiene «Tu día a día» (consejos de tabaco y sueño con evidencia). 30 → 26 pantallas como máximo.

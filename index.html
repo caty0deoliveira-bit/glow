@@ -367,7 +367,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.11';
+const VER='1.11.1';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -725,7 +725,7 @@ function vWelcome(){return`${brandBar()}
  <li><b>Privado</b><span>Tus fotos se quedan en tu teléfono</span></li></ul>
 <div class="stack" style="margin-top:22px">
  <button class="btn" data-act="start">${Object.keys(S.a).length&&!S.sample?'Continuar':'Empezar gratis'}</button>
- <button class="btn ghost" data-act="sample">Ver un ejemplo completo</button></div>
+ <button class="btn ghost" data-act="sample">Ver un ejemplo</button></div>
 <p class="fine" style="margin-top:18px">Glow es una guía cosmética orientativa y no sustituye la consulta con un dermatólogo.</p>
 <p class="fine legal-links"><a href="legal.html#aviso">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#condiciones">Condiciones</a></p>`}
 
@@ -823,6 +823,11 @@ function vRut(P){
  if(paid()&&!S.rutinaAt){S.rutinaAt=Date.now();save();actualizarAviso()}
  const L=(a,n0=0)=>`<ol class="steps">${a.map((s,i)=>`<li><span class="n ${S.have[s.id]?'done':''}">${i+1+n0}</span><div><b class="st">${s.p}</b><p>${s.t}</p><span class="why">${s.w}${ev(s.ev)}</span>
  ${s.pk.length?`<div class="prods">${s.pk.map((p,i)=>prodCard(p,i,s.id)).join('')}</div><button class="have" aria-pressed="${!!S.have[s.id]}" data-act="have" data-arg="${s.id}">${S.have[s.id]?'Ya lo tengo':'Marcar como conseguido'}</button>`:''}</div></li>`).join('')}</ol>`;
+ if(!paid()&&S.sample)return`<h1 class="page-title">Rutina de ejemplo</h1>
+<section class="card glass lockhero">${I.lock}<h2>Esta rutina es de otra piel</h2>
+ <div class="stat"><div><b>${P.am.length}</b><small>pasos de mañana</small></div><div><b>${P.pm.length}</b><small>pasos de noche</small></div><div><b>${P.nProd}</b><small>productos</small></div></div>
+ <p class="fine">Es el ejemplo de una mujer de 47 años en perimenopausia: sus productos no tienen por qué servirte a ti. Haz tu test gratis (unos 5 minutos) y verás gratis el primer paso de tu propia rutina.</p>
+ <button class="btn" data-act="start" style="margin-top:14px">Hacer mi test gratis</button></section>${plansHtml()}`;
  if(!paid()){const lim=P.am.find(s=>s.id==='am1')||P.am[0],resto=P.am.length+P.pm.length-1;
   return`<h1 class="page-title">Tu rutina</h1>
 <div class="signoff">${avatar}<p>Este paso es un regalo para que veas cómo es tu rutina: hecha para tu piel ${P.A.map(x=>x.L).join('')}.</p></div>
