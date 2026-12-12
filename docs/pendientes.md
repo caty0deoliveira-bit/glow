@@ -100,5 +100,7 @@
 - [x] Portada: «En 5 minutos sabrás tu tipo de piel y verás gratis el primer paso de tu rutina» y la primera pregunta (mujer u hombre) en la misma portada (v1.12).
 - [x] Aviso a quien abre desde Instagram o Facebook: abrir Glow en Safari o Chrome antes de empezar (evento `abrir_navegador`).
 - [x] Planes con GLOW20: precio completo tachado, precio con descuento y precio en el botón. Línea «Pago seguro con Stripe · Cancelas cuando quieras desde la app · Si no te convence, escríbeme» (enlace al Instagram de Caty).
-- [ ] Email de Caty a los contactos el 12/12 a las 9:00 (lo envía ella desde su correo).
-- [ ] Decidir con Caty la prueba gratis para las 20 primeras del lunes (días, plan, tarjeta obligatoria). Comprobar antes si Managed Payments admite pruebas gratis.
+- [x] 12/12: email «hoy es el último día de tu 20 %» enviado desde el Gmail de Caty a las 2 contactas que no pagaron (la que pagó, excluida).
+- [x] Prueba gratis decidida por Caty (12/12): solo Glow con Caty mensual, con tarjeta obligatoria, sin límite de personas, desde el lunes 14/12. 7 días (propuesta mía, pendiente de que Caty lo confirme).
+- [x] App preparada y apagada (`PRUEBA_CATY` en index.html, v1.12.1) y párrafo de la prueba en las condiciones.
+- [ ] Lunes 14/12: añadir la prueba de 7 días al enlace de pago mensual de Glow con Caty en Stripe (el mismo enlace, así el webhook no cambia), activar `PRUEBA_CATY.desde` y publicar. Revisar el aviso de Stripe antes de que termine la prueba.
