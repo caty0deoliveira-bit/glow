@@ -101,6 +101,6 @@
 - [x] Aviso a quien abre desde Instagram o Facebook: abrir Glow en Safari o Chrome antes de empezar (evento `abrir_navegador`).
 - [x] Planes con GLOW20: precio completo tachado, precio con descuento y precio en el botón. Línea «Pago seguro con Stripe · Cancelas cuando quieras desde la app · Si no te convence, escríbeme» (enlace al Instagram de Caty).
 - [x] 12/12: email «hoy es el último día de tu 20 %» enviado desde el Gmail de Caty a las 2 contactas que no pagaron (la que pagó, excluida).
-- [x] Prueba gratis decidida por Caty (12/12): solo Glow con Caty mensual, con tarjeta obligatoria, sin límite de personas, desde el lunes 14/12. 7 días (propuesta mía, pendiente de que Caty lo confirme).
+- [x] Prueba gratis decidida por Caty (12/12): 3 días, solo en Glow con Caty (mensual y packs de 3 y 6 meses), con tarjeta obligatoria, sin límite de personas, desde el lunes 14/12.
 - [x] App preparada y apagada (`PRUEBA_CATY` en index.html, v1.12.1) y párrafo de la prueba en las condiciones.
-- [ ] Lunes 14/12: añadir la prueba de 7 días al enlace de pago mensual de Glow con Caty en Stripe (el mismo enlace, así el webhook no cambia), activar `PRUEBA_CATY.desde` y publicar. Revisar el aviso de Stripe antes de que termine la prueba.
+- [ ] Lunes 14/12: añadir la prueba de 3 días a los 3 enlaces de pago de Glow con Caty en Stripe (los mismos enlaces, así el webhook no cambia), activar `PRUEBA_CATY.desde` y publicar. Revisar el aviso de Stripe antes de que termine la prueba.
