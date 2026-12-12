@@ -95,3 +95,10 @@
 - Conseguir con SiteStripe los ASIN de EE. UU. que faltan (ahora usan búsqueda).
 - Revisión de los textos legales por abogada y domicilio profesional.
 - IVA de Glow con Caty: lo declara Caty; tiene la hoja «Glow con Caty - control de IVA.xlsx» (28/11).
+
+## Mejora de conversión (12/12, aprobado por Caty)
+- [x] Portada: «En 5 minutos sabrás tu tipo de piel y verás gratis el primer paso de tu rutina» y la primera pregunta (mujer u hombre) en la misma portada (v1.12).
+- [x] Aviso a quien abre desde Instagram o Facebook: abrir Glow en Safari o Chrome antes de empezar (evento `abrir_navegador`).
+- [x] Planes con GLOW20: precio completo tachado, precio con descuento y precio en el botón. Línea «Pago seguro con Stripe · Cancelas cuando quieras desde la app · Si no te convence, escríbeme» (enlace al Instagram de Caty).
+- [ ] Email de Caty a los contactos el 12/12 a las 9:00 (lo envía ella desde su correo).
+- [ ] Decidir con Caty la prueba gratis para las 20 primeras del lunes (días, plan, tarjeta obligatoria). Comprobar antes si Managed Payments admite pruebas gratis.
