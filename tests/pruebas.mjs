@@ -153,7 +153,9 @@ res2.push(['GLOW20: el pago lleva el código solo mientras dura la promoción',p
 {await pg.goto(URL);await pg.waitForFunction(()=>Q.length>0);await pg.evaluate(()=>{loadSample();S.tab='rutina';save();render(true)});
  const r=await pg.evaluate(()=>{S.periodo=6;save();plansSheet();const t=document.querySelector('#sheet').innerText;closeSheet();S.periodo=1;save();return t});
  res2.push(['GLOW20: la pantalla de planes explica cómo añadir el código a mano si no aparece',(Date.now()>Date.parse('2026-12-12T23:59:59+01:00'))||(r.includes('Añadir código')&&r.includes('escribe GLOW20'))]);
- res2.push(['Packs: el selector muestra 45 € cada 6 meses y 67,50 € en Glow con Caty',r.includes('45 €')&&r.includes('67,50 €')&&r.includes('cada 6 meses')&&r.includes('ahorras 15 €')]);
+ res2.push(['Packs: el selector muestra 45 € cada 6 meses y 67,50 € en Glow con Caty',r.includes('45 €')&&r.includes('67,50 €')&&r.includes('cada 6 meses')&&(r.includes('ahorras 15 €')||(r.includes('36 €')&&r.includes('54 €')))]);
+ res2.push(['Precio: sin promoción, sin tachado y con el ahorro del pack',await pg.evaluate(()=>{S.periodo=6;const n0=Date.now;Date.now=()=>Date.parse('2026-12-13T12:00:00Z');const h=plansHtml();Date.now=n0;S.periodo=1;return !h.includes('<s>')&&h.includes('ahorras 15 €')&&!/Elegir Glow Esencial por/.test(h)})]);
+ res2.push(['Precio: con GLOW20, el completo tachado, el descuento y el precio en el botón',await pg.evaluate(()=>{S.periodo=6;const n0=Date.now;Date.now=()=>Date.parse('2026-12-12T20:00:00Z');const h=plansHtml();Date.now=n0;S.periodo=1;return h.includes('<s>45 €</s>')&&h.includes('<b>36 €</b>')&&h.includes('Elegir Glow con Caty por 54 €')&&h.includes('Cancelas cuando quieras')})]);
  const links=await pg.evaluate(()=>[PAY.esencial[3],PAY.esencial[6],PAY.caty[3],PAY.caty[6]]);
  res2.push(['Packs: cuatro enlaces de pago de Stripe distintos',links.every(l=>/^https:\/\/buy\.stripe\.com\/\w+$/.test(l))&&new Set(links).size===4]);
  pagoURL=null;await pg.evaluate(()=>{S.periodo=6;save();render(true)});await pg.click('[data-act="buy"][data-arg="caty"]');await pg.waitForTimeout(1500);

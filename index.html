@@ -233,6 +233,11 @@ textarea.field{min-height:140px;resize:vertical}
 .price{text-align:right;white-space:nowrap}
 .price b{font-size:28px;font-weight:600;letter-spacing:-.02em}
 .price span{font-size:13px;color:var(--muted);margin-left:2px}
+.price s{font-size:17px;color:var(--muted);font-weight:500}
+.price.pp span{display:block}
+.confianza{font-size:14px;line-height:1.5;text-align:center;margin:4px 0 10px}
+.first-q{padding:16px;border-radius:var(--r-lg)}.first-q small{color:var(--muted);font-size:13px}.first-q h2{font-size:19px;margin:4px 0 12px}
+.ig-aviso{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;margin:0 0 14px;border:1px solid var(--sel-bg)}.ig-aviso span,.ig-aviso small{font-size:13px;line-height:1.45;color:var(--muted)}
 .promo .promo-ayuda{display:block;margin-top:8px;font-size:13px}.testi blockquote{margin:12px 0 0;font-size:14px;line-height:1.5}.testi cite{display:block;margin-top:4px;font-size:12px;font-style:normal;color:var(--muted)}.pdet{display:block;font-size:13px;color:var(--muted);margin:-4px 0 10px;text-align:right}.pdet b{color:var(--ink)}.plan .pdet+.pdet{margin-top:-8px}
 .feats{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:15px}
 .feats li{display:grid;grid-template-columns:18px 1fr;gap:8px}
@@ -367,7 +372,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.11.1';
+const VER='1.12';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -699,8 +704,9 @@ const periodo=()=>[1,3,6].includes(S.periodo)?S.periodo:1;
 function precioPlan(k){const m=periodo(),t=PRECIO[k][m],ahorro=PLANS[k].p*m-t;
  const cada=m===1?'/mes':`cada ${m} meses`;
  const det=m===1?'':`<small class="pdet">${eur(t/m)} al mes · ahorras ${eur(ahorro)}</small>`;
- const promo=promoActiva()?`<small class="pdet promo-t">Con ${PROMO.codigo}, el primer pago: <b>${eur(t*.8)}</b></small>`:'';
- return`<div class="plan-h"><h2>${PLANS[k].n}</h2><div class="price"><b>${eur(t)}</b><span>${cada}</span></div></div>${det}${promo}`}
+ if(promoActiva())return`<div class="plan-h"><h2>${PLANS[k].n}</h2><div class="price pp"><s>${eur(t)}</s> <b>${eur(t*.8)}</b><span>${m===1?'el primer mes':'el primer pago'}</span></div></div><small class="pdet promo-t">Te llevas el 20 % con ${PROMO.codigo}. Después, ${eur(t)} ${m===1?"al mes":cada}${m===1?'':` (${eur(t/m)} al mes)`}.</small>`;
+ return`<div class="plan-h"><h2>${PLANS[k].n}</h2><div class="price"><b>${eur(t)}</b><span>${cada}</span></div></div>${det}`}
+const precioBoton=k=>promoActiva()?' por '+eur(PRECIO[k][periodo()]*.8):'';
 function plansHtml(){const m=periodo();return`<div class="seg glass" role="group" aria-label="Cada cuánto pagas">${[[1,'Mensual'],[3,'3 meses −15 %'],[6,'6 meses −25 %']].map(([n,l])=>`<button aria-pressed="${m===n}" data-act="periodo" data-arg="${n}">${l}</button>`).join('')}</div>
 <section class="card glass testi"><div class="rhead"><h2>Lo que dicen las primeras testers</h2><small>★★★★★ 5/5</small></div>
  <blockquote>«Me ha encantado, todo un acierto. […] El tiempo empleado es bastante corto. Lo recomiendo ampliamente.»<cite>Tester de Glow</cite></blockquote>
@@ -708,27 +714,33 @@ function plansHtml(){const m=periodo();return`<div class="seg glass" role="group
 ${promoActiva()?`<div class="promo glass"><b>Código ${PROMO.codigo}: 20 % de descuento en tu primer pago</b><span>Hasta el sábado 12 de diciembre, también en los packs: 6 meses de Glow Esencial por ${eur(PRECIO.esencial[6]*.8)} (${eur(PRECIO.esencial[6]*.8/6)} al mes). Ya va puesto en la página de pago. En las renovaciones se paga el precio normal.</span><span class="promo-ayuda"><b>¿No ves el 20 % en la página de pago?</b> Pulsa «Añadir código» y escribe <b>${PROMO.codigo}</b> (al pulsar «Elegir» lo copiamos por ti, solo tienes que pegarlo).</span></div>`:''}
 <section class="card glass plan">${precioPlan('esencial')}
  <ul class="feats"><li>Tu rutina completa de mañana y noche</li><li>2 productos recomendados por paso, según tu presupuesto</li><li>Seguimiento del asistente de Caty</li><li>Nuevas fotos y simulación cuando quieras</li></ul>
- <button class="btn ghost" data-act="buy" data-arg="esencial">Elegir Glow Esencial</button></section>
+ <button class="btn ghost" data-act="buy" data-arg="esencial">Elegir Glow Esencial${precioBoton('esencial')}</button></section>
 <section class="card glass plan feat"><span class="badge">Con acceso a Caty</span>${precioPlan('caty')}
  <ul class="feats"><li>Todo lo de Glow Esencial</li><li>Chat con Caty: te responde en menos de 48 h</li><li>Hasta ${MSG_LIMIT} mensajes al mes${m>1?' (no se acumulan)':''}</li></ul>
- <button class="btn" data-act="buy" data-arg="caty">Elegir Glow con Caty</button></section>
-<p class="fine">Pago seguro con Stripe. ${m===1?'Se renueva cada mes':`Se paga de una vez y se renueva cada ${m} meses al mismo precio`}; cancela cuando quieras desde Ajustes. Al suscribirte aceptas las <a href="legal.html#condiciones">condiciones</a> y la <a href="legal.html#privacidad">política de privacidad</a>.</p><button class="linkbtn fine" data-act="code" style="margin-top:6px">¿Ya pagaste desde otro móvil?</button>`}
+ <button class="btn" data-act="buy" data-arg="caty">Elegir Glow con Caty${precioBoton('caty')}</button></section>
+<p class="confianza">🔒 Pago seguro con Stripe · Cancelas cuando quieras desde la app · Si no te convence, <a href="https://ig.me/m/caty.skincare" rel="noopener">escríbeme</a></p>
+<p class="fine">${m===1?'Se renueva cada mes':`Se paga de una vez y se renueva cada ${m} meses al mismo precio`}; cancela cuando quieras desde Ajustes. Al suscribirte aceptas las <a href="legal.html#condiciones">condiciones</a> y la <a href="legal.html#privacidad">política de privacidad</a>.</p><button class="linkbtn fine" data-act="code" style="margin-top:6px">¿Ya pagaste desde otro móvil?</button>`}
 
 /* ---------- Pantallas ---------- */
 function vWelcome(){return`${brandBar()}
 <section class="hero">${I.logo}<h1 class="wordmark">Glow<small>by Caty De Oliveira</small></h1>
-<p class="lead">Tu rutina de skincare, pensada para tu piel. Responde unas preguntas, añade tus fotos y descubre tu tipo de piel.</p></section>
+<p class="lead">En 5 minutos sabrás tu tipo de piel y verás gratis el primer paso de tu rutina.</p></section>
+${enInstagram()&&!Object.keys(S.a).length?avisoIG():''}
 <div class="author glass">${avatar}<div><b>Creada por Caty</b><small>Farmacéutica especialista en dermocosmética y autora de Manual de Skincare para mujeres 40+</small></div></div>
 <ul class="facts glass">
  <li><b>Gratis</b><span>Cuestionario y tu tipo de piel</span></li>
- <li><b>Unos 5 minutos</b><span>9 secciones cortas</span></li>
+ <li><b>Unos 5 minutos</b><span>Preguntas cortas, de una en una</span></li>
  <li><b>Privado</b><span>Tus fotos se quedan en tu teléfono</span></li></ul>
 <div class="stack" style="margin-top:22px">
- <button class="btn" data-act="start">${Object.keys(S.a).length&&!S.sample?'Continuar':'Empezar gratis'}</button>
+ ${Object.keys(S.a).length&&!S.sample||!qq('sexo')?`<button class="btn" data-act="start">${Object.keys(S.a).length&&!S.sample?'Continuar':'Empezar gratis'}</button>`:primeraPregunta()}
  <button class="btn ghost" data-act="sample">Ver un ejemplo</button></div>
 <p class="fine" style="margin-top:18px">Glow es una guía cosmética orientativa y no sustituye la consulta con un dermatólogo.</p>
 <p class="fine legal-links"><a href="legal.html#aviso">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#condiciones">Condiciones</a></p>`}
 
+function primeraPregunta(){const q=qq('sexo');return`<section class="card glass first-q"><small>Empieza gratis aquí</small><h2>${q.t}</h2><div class="opts">${q.o.map((o,i)=>`<button class="opt glass" data-act="startsex" data-arg="${i}"><span class="dot"></span><span>${o}</span></button>`).join('')}</div></section>`}
+/* Navegador de Instagram o Facebook: Apple Pay y el código pueden fallar, y lo guardado ahí no pasa a Safari o Chrome */
+const enInstagram=()=>/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+function avisoIG(){return`<div class="ig-aviso glass"><b>Estás dentro de Instagram</b><span>Para que tus respuestas queden guardadas y pagar más fácil (con Apple Pay o Google Pay), abre Glow en ${esIOS?'Safari':'Chrome'} antes de empezar.</span><button class="btn ghost" data-act="abrenav">Abrir en ${esIOS?'Safari':'Chrome'}</button><small>Si no se abre, toca ··· arriba a la derecha y elige «Abrir en el navegador».</small></div>`}
 function canNext(q){const v=S.a[q.id];
  if(q.k==='one')return v!=null;
  if(q.k==='num'){const n=+v;return n>=12&&n<=100}
@@ -1000,6 +1012,8 @@ function mapSheet(){
 
 /* ---------- Acciones ---------- */
 const ACT={
+ startsex(i){if(S.sample){const k={plan:S.plan,vence:S.vence,inv:S.inv};S=fresh();Object.assign(S,k)}S.qi=Q.findIndex(x=>x.id==='sexo');S.a.sexo=+i;limpiarOcultas();const j=sigVisible(S.qi);if(j>=0)S.qi=j;S.screen='quiz';go();track('cuestionario_inicio')},
+ abrenav(){track('abrir_navegador');enviaUso(true);const u='caty0deoliveira-bit.github.io/glow/';location.href=esIOS?'x-safari-https://'+u:'intent://'+u+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2F'+encodeURIComponent(u)+';end'},
  start(){if(S.sample){const k={plan:S.plan,vence:S.vence,inv:S.inv};S=fresh();Object.assign(S,k)}S.screen='quiz';go();track('cuestionario_inicio')},
  sample(){if(Object.keys(S.a).length&&!S.sample){sheet(`<h2>¿Cargar el ejemplo?</h2><p>Se reemplazarán tus respuestas y fotos por un perfil de ejemplo.</p><div class="stack"><button class="btn" data-act="sampleyes">Cargar ejemplo</button><button class="btn ghost" data-act="close">Cancelar</button></div>`)}else{loadSample();go();track('ejemplo');toast('Ejemplo: mujer de 47 años en perimenopausia')}},
  sampleyes(){closeSheet();loadSample();go();track('ejemplo');toast('Ejemplo: mujer de 47 años en perimenopausia')},
