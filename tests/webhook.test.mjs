@@ -24,4 +24,7 @@ db = mem(); b = sesion('plink_1QnGJGLoa4hwHC4QBPuYNSOZ'); await atender(req(b, f
 db = mem(); b = sesion('plink_1Ug2IuLoa4hwHC4QM3oZySim', { client_reference_id: "x'; drop table" }); await atender(req(b, firmar(b)), S, db); ok('client_reference_id raro no se usa', db.filas.get('sub_1')?.user_id === null);
 ok('Pago único se ignora', operacion({ type: 'checkout.session.completed', data: { object: { mode: 'payment', payment_link: 'plink_1Ug2IuLoa4hwHC4QM3oZySim' } } }) === null);
 db = mem(); b = sesion('plink_1Ug2IuLoa4hwHC4QM3oZySim'); await atender(req(b, firmar(b)), S, db); db.filas.clear(); await atender(req(b, firmar(b)), S, db); ok('Evento repetido no se procesa dos veces', db.filas.size === 0);
+db = mem(); b = sesion('plink_1Ug2WlLoa4hwHC4QJ9xHVyQC', { payment_status: 'no_payment_required' }); await atender(req(b, firmar(b)), S, db); ok('Prueba gratis: da acceso desde el primer día (trialing)', db.filas.get('sub_1')?.plan === 'caty' && db.filas.get('sub_1')?.estado === 'trialing');
+{ const u = JSON.stringify({ id: 'evt_u', type: 'customer.subscription.updated', data: { object: { id: 'sub_1', status: 'active' } } }); await atender(req(u, firmar(u)), S, db); ok('Prueba gratis: al cobrarse pasa a activa', db.filas.get('sub_1')?.estado === 'active'); }
+db = mem(); b = sesion('plink_1Ug2WlLoa4hwHC4QJ9xHVyQC', { payment_status: 'unpaid' }); await atender(req(b, firmar(b)), S, db); ok('Pago sin completar: no da acceso', db.filas.get('sub_1')?.estado === 'incomplete');
 process.exit(fallos ? 1 : 0);

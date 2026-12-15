@@ -41,7 +41,8 @@ export function operacion(evento) {
           stripe_subscription: o.subscription,
           user_id: UUID.test(o.client_reference_id || '') ? o.client_reference_id : null,
           plan,
-          estado: o.payment_status === 'paid' ? 'active' : 'incomplete',
+          // no_payment_required = prueba gratis: hoy no se cobra, pero el acceso empieza ya
+          estado: { paid: 'active', no_payment_required: 'trialing' }[o.payment_status] || 'incomplete',
           stripe_customer: o.customer || null,
           email: o.customer_details?.email || o.customer_email || null,
           actualizado: new Date().toISOString(),
