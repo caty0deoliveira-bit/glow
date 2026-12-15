@@ -136,6 +136,9 @@ textarea.field{min-height:140px;resize:vertical}
 .chip-btn[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-fg);border-color:var(--sel-bg)}
 .qfoot{position:fixed;left:0;right:0;bottom:0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) 55%,transparent)}
 .qfoot .in{max-width:440px;margin:0 auto}
+.casi{margin:14px 0 0;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4}
+.ver-ej{display:block;margin:4px auto 0;padding:10px 16px}
+.cta-ej{max-width:440px;margin:0 auto 8px;pointer-events:auto}.con-cta #app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 190px)}
 .qnote{margin:0 0 8px;text-align:center;font-size:13px;color:var(--muted)}
 
 /* fotos */
@@ -318,6 +321,7 @@ textarea.field{min-height:140px;resize:vertical}
 .notif span{font-size:14px;color:var(--muted)}
 @keyframes drop{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tabs .cta-ej .btn{display:block;width:100%;padding:15px 20px;border-radius:99px;background:var(--brown);color:#fff;font-size:16px;box-shadow:0 8px 30px rgba(51,41,31,.22)}
 @media (max-width:360px){.opts.grid{grid-template-columns:1fr}.code b{font-size:46px}.tabs button{font-size:10px}}
 </style>
 
@@ -375,7 +379,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.12.2';
+const VER='1.13';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
@@ -478,8 +482,16 @@ ${(()=>{const pf=perfilOpinion();return pf.txt?`<label class="chk"><input type="
 function invCard(){return S.inv?`<section class="card glass"><h2>Estás probando Glow</h2><p class="fine" style="margin-bottom:14px">${paid()&&S.vence?`Tienes Glow Esencial gratis hasta el ${fecha(S.vence)}. `:''}Caty quiere saber qué te parece: qué te gusta, qué cambiarías y cómo te funciona el asistente (te escribe 2 días después de ver tu rutina).</p><button class="btn" data-act="opinion">${S.opEnviada?'Enviar otra opinión':'Dar mi opinión'}</button></section>`:''}
 async function esperarPago(k){
  for(let i=0;i<25;i++){await new Promise(r=>setTimeout(r,i?3000:800));await syncPlan();
-  if(S.plan!=='free'){S.screen=Object.keys(S.a).length?'app':S.screen;if(S.screen==='app')S.tab='rutina';go();toast(`¡Gracias! Ya tienes ${PLANS[S.plan].n}`);track('pago_ok',S.plan);return}}
+  if(S.plan!=='free'){S.screen=Object.keys(S.a).length?'app':S.screen;if(S.screen==='app')S.tab='rutina';go();S.pagoPend=null;save();toast(`¡Gracias! Ya tienes ${PLANS[S.plan].n}`);track('pago_ok',S.plan+(S.plan==='caty'&&pruebaCaty()?'_prueba':''));return}}
  toast('Tu pago se está procesando. En unos minutos toca «Ya pagué: actualizar mi plan» en Ajustes.')}
+/* Volvió de la página de pago sin terminar: una sola pregunta de un toque (dato anónimo, solo la opción elegida) */
+const FRENOS=[['precio','El precio'],['dudas','Tengo dudas'],['pago_fallo','El pago no funcionó'],['luego','Lo haré más tarde']];
+function preguntaFreno(){
+ if(!S.pagoPend||!$('#sheet').hidden)return;
+ if(paid()){S.pagoPend=null;save();return}
+ if(!navigator.onLine)return;
+ S.pagoPend=null;save();track('freno_visto');
+ sheet(`<h2>¿Qué te frenó?</h2><p>No terminaste el pago. Cuéntanos por qué con un toque, es anónimo y nos ayuda a mejorar Glow.</p><div class="opts">${FRENOS.map(([k,l])=>`<button class="opt glass" data-act="freno" data-arg="${k}"><span class="dot"></span><span>${l}</span></button>`).join('')}</div><div class="stack" style="margin-top:14px"><button class="btn ghost" data-act="frenopague">Ya pagué</button><button class="btn ghost" data-act="close">Ahora no</button></div>`)}
 const AMZ={es:{host:'www.amazon.es',tag:'caterinedeoli-21',name:'Amazon España'},us:{host:'www.amazon.com',tag:'caterinedeoli-20',name:'Amazon EE. UU.'}}, YS_CODE='CATYSKIN1';
 const MSG_LIMIT=10;
 const $=s=>document.querySelector(s);
@@ -738,7 +750,7 @@ ${enInstagram()&&!Object.keys(S.a).length?avisoIG():''}
  <li><b>Privado</b><span>Tus fotos se quedan en tu teléfono</span></li></ul>
 <div class="stack" style="margin-top:22px">
  ${Object.keys(S.a).length&&!S.sample||!qq('sexo')?`<button class="btn" data-act="start">${Object.keys(S.a).length&&!S.sample?'Continuar':'Empezar gratis'}</button>`:primeraPregunta()}
- <button class="btn ghost" data-act="sample">Ver un ejemplo</button></div>
+ <button class="linkbtn fine ver-ej" data-act="sample">Ver un ejemplo</button></div>
 <p class="fine" style="margin-top:18px">Glow es una guía cosmética orientativa y no sustituye la consulta con un dermatólogo.</p>
 <p class="fine legal-links"><a href="legal.html#aviso">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#condiciones">Condiciones</a></p>`}
 
@@ -766,12 +778,13 @@ function vQuiz(){
  if(q.k==='photos')b=photoSlots()+`<div class="tips glass"><div>Luz natural de frente, cerca de una ventana</div><div>Sin maquillaje y con el pelo recogido</div><div>Misma luz y hora cuando repitas las fotos</div><div>Se guardan solo en tu teléfono</div></div>`;
  if(qVista!==S.qi){qVista=S.qi;qBloqueo=Date.now()+450}
  const faltan=q.k==='group'?q.g.filter(x=>S.a[x.id]==null).length:0;
- const label=last?(Object.keys(S.ph).length?'Ver mi tipo de piel':'Ver mi tipo de piel sin fotos'):q.k==='group'&&faltan?`Te ${faltan===1?'falta 1 respuesta':`faltan ${faltan} respuestas`}`:q.k==='text'&&!String(v||'').trim()?'Saltar':'Siguiente';
+ const label=last?(Object.keys(S.ph).length?'Ver mi resultado':'Ver mi resultado ahora, fotos después'):q.k==='group'&&faltan?`Te ${faltan===1?'falta 1 respuesta':`faltan ${faltan} respuestas`}`:q.k==='text'&&!String(v||'').trim()?'Saltar':'Siguiente';
  const nota=q.k==='multi'&&!(v||[]).length?`<p class="qnote">Puedes marcar varias. Luego pulsa «Siguiente».</p>`:'';
+ const quedan=vis.length-pos-1,casi=q.s>=7?`<p class="casi glass">${q.k==='photos'?'<b>¡Ya está!</b> Las fotos son opcionales: puedes ver tu resultado ahora y hacerlas después.':`<b>¡Ya casi está!</b> ${quedan===1?'Solo queda 1 pantalla':`Quedan ${quedan} pantallas`} y las fotos son opcionales.`}</p>`:'';
  return`${brandBar()}
 <header class="qhead"><button class="icon-btn" data-act="back" aria-label="Atrás">${I.back}</button><div><small>Sección ${q.s+1} de ${SECS.length}</small><b>${SECS[q.s]}</b></div></header>
 <div class="bar"><i style="width:${(pos+1)/vis.length*100}%"></i></div>
-<h1 class="qt">${q.t}</h1>${q.h?`<p class="hint">${q.h}</p>`:''}${b}
+${casi}<h1 class="qt">${q.t}</h1>${q.h?`<p class="hint">${q.h}</p>`:''}${b}
 <div class="qfoot"><div class="in">${nota}<button id="next" class="btn" data-act="next" ${canNext(q)?'':'disabled'}>${label}</button></div></div>`}
 
 function photoSlots(){return`<div class="slots">${SLOTS.map(([k,l])=>{const p=S.ph[k];return`<label class="slot glass ${p?'has':''}">${p?`<img src="${p.d}" alt="">`:''}<span class="lbl">${p?'':I.cam}<span>${l}</span></span><input type="file" accept="image/*" hidden data-slot="${k}"></label>`}).join('')}</div>`}
@@ -963,7 +976,8 @@ function vApp(){const P=plan();return brandBar()+({piel:vPiel,sim:vSim,rutina:vR
 function renderTabs(){
  const T=[['piel','Mi piel',I.piel],['sim','Simular',I.sim],['rutina','Rutina',I.rut],['msgs','Mensajes',I.msg],['aj','Ajustes',I.aj]];
  const nav=$('#tabs');nav.hidden=S.screen!=='app';
- nav.innerHTML=`<div class="in glass">${T.map(([k,l,ic])=>`<button data-act="tab" data-arg="${k}" ${S.tab===k?'aria-current="page"':''}>${ic}<span>${l}</span>${k==='msgs'&&!S.seen?'<span class="pip" aria-label="Mensaje nuevo"></span>':''}</button>`).join('')}</div>`;
+ const cta=S.screen==='app'&&S.sample&&!paid();document.body.classList.toggle('con-cta',cta);
+ nav.innerHTML=`${cta?'<div class="cta-ej"><button class="btn" data-act="start">Haz el tuyo gratis</button></div>':''}<div class="in glass">${T.map(([k,l,ic])=>`<button data-act="tab" data-arg="${k}" ${S.tab===k?'aria-current="page"':''}>${ic}<span>${l}</span>${k==='msgs'&&!S.seen?'<span class="pip" aria-label="Mensaje nuevo"></span>':''}</button>`).join('')}</div>`;
 }
 function render(keep){
  $('#app').innerHTML=S.screen==='quiz'?vQuiz():S.screen==='app'?vApp():S.screen==='catalog'?vCatalog():vWelcome();
@@ -1015,6 +1029,8 @@ function mapSheet(){
 <h3>App</h3><ul class="maplist">${[['piel','Mi piel'],['sim','Simular'],['rutina','Rutina y productos'],['msgs','Mensajes: asistente y Caty'],['aj','Ajustes'],['catalog','Catálogo para aprobar']].map(([k,l])=>`<li><button data-act="jump" data-arg="${k}"><span>${l}</span><span>${k==='catalog'?'Solo prototipo':(Object.keys(S.a).length?'Con tus datos':'Con el ejemplo')}</span></button></li>`).join('')}</ul>
 <button class="btn ghost" data-act="close">Cerrar</button>`)}
 
+/* Pasa a otra pregunta y cuenta la sección, también cuando avanza sola */
+function irA(j){const a=Q[S.qi].s;S.qi=j;go();if(Q[j].s!==a)track('seccion',Q[j].s+1)}
 /* ---------- Acciones ---------- */
 const ACT={
  startsex(i){if(S.sample){const k={plan:S.plan,vence:S.vence,inv:S.inv};S=fresh();Object.assign(S,k)}S.qi=Q.findIndex(x=>x.id==='sexo');S.a.sexo=+i;limpiarOcultas();const j=sigVisible(S.qi);if(j>=0)S.qi=j;S.screen='quiz';go();track('cuestionario_inicio')},
@@ -1022,16 +1038,16 @@ const ACT={
  start(){if(S.sample){const k={plan:S.plan,vence:S.vence,inv:S.inv};S=fresh();Object.assign(S,k)}S.screen='quiz';go();track('cuestionario_inicio')},
  sample(){if(Object.keys(S.a).length&&!S.sample){sheet(`<h2>¿Cargar el ejemplo?</h2><p>Se reemplazarán tus respuestas y fotos por un perfil de ejemplo.</p><div class="stack"><button class="btn" data-act="sampleyes">Cargar ejemplo</button><button class="btn ghost" data-act="close">Cancelar</button></div>`)}else{loadSample();go();track('ejemplo');toast('Ejemplo: mujer de 47 años en perimenopausia')}},
  sampleyes(){closeSheet();loadSample();go();track('ejemplo');toast('Ejemplo: mujer de 47 años en perimenopausia')},
- pick(i){if(!qLibre())return;const q=Q[S.qi];S.a[q.id]=+i;limpiarOcultas();save();render(true);setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&j>=0){S.qi=j;go()}},260)},
+ pick(i){if(!qLibre())return;const q=Q[S.qi];S.a[q.id]=+i;limpiarOcultas();save();render(true);setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&j>=0)irA(j)},260)},
  tog(i){if(!qLibre())return;i=+i;const q=Q[S.qi];let a=(S.a[q.id]||[]).slice();
   if(a.includes(i))a=a.filter(x=>x!==i);
   else{if(q.none!=null)a=i===q.none?[]:a.filter(x=>x!==q.none);if(q.max&&a.length>=q.max){toast(`Elige hasta ${q.max}. Quita una para cambiarla.`);return}a.push(i)}
   S.a[q.id]=a;go(true);
-  if(q.none!=null&&i===q.none&&a.length===1)setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&(S.a[q.id]||[]).join()===String(q.none)&&j>=0){S.qi=j;go()}},260)},
+  if(q.none!=null&&i===q.none&&a.length===1)setTimeout(()=>{const j=sigVisible(S.qi);if(S.screen==='quiz'&&Q[S.qi]===q&&(S.a[q.id]||[]).join()===String(q.none)&&j>=0)irA(j)},260)},
  grp(arg){if(!qLibre())return;const[id,i]=arg.split(':');S.a[id]=+i;go(true);
   const q=Q[S.qi],k=q.k==='group'?q.g.findIndex(x=>S.a[x.id]==null):-1;
   if(k>=0){const el=document.querySelectorAll('.group > div')[k];if(el&&el.getBoundingClientRect().bottom>innerHeight-110)el.scrollIntoView({behavior:'smooth',block:'center'})}},
- next(){const j=sigVisible(S.qi);if(j>=0){const a=Q[S.qi].s;S.qi=j;go();if(Q[S.qi].s!==a)track('seccion',Q[S.qi].s+1)}else{S.screen='app';S.tab='piel';go();track('cuestionario_fin')}},
+ next(){const j=sigVisible(S.qi);if(j>=0)irA(j);else{S.screen='app';S.tab='piel';go();track('cuestionario_fin')}},
  back(){const j=antVisible(S.qi);if(j>=0){S.qi=j;go()}else{S.screen='welcome';go()}},
  tab(t){S.tab=t;S.screen='app';go();track('pestana',t);if(t==='rutina')track(paid()?'rutina_vista':'rutina_bloqueada');if(t==='sim'&&!simVista){simVista=1;track('simulacion')}},
  seg(s){S.seg=s;go(true);track('mensajes',s);if(s==='caty'&&S.plan==='caty'){cargarChat().then(c=>{if(c)render(true)});if(C)rpc('marcar_leidos',{}).catch(()=>{})}},
@@ -1053,11 +1069,15 @@ const ACT={
  buy(k){
   if(tester()){toast('Durante tu prueba no tienes que pagar nada.');return}
   if(!navigator.onLine){toast('Necesitas conexión a internet para pagar.');return}
-  if(k==='caty'&&S.plan==='esencial'){sheet(`<h2>Pasarte a Glow con Caty</h2><p>Se abre el pago de Glow con Caty (${eur(PRECIO.caty[periodo()])} ${periodo()===1?'al mes':'cada '+periodo()+' meses'}). Después, cancela Glow Esencial en «Gestionar o cancelar mi suscripción» para no pagar los dos.</p><div class="stack"><button class="btn" data-act="gopay" data-arg="caty">Continuar al pago</button><button class="btn ghost" data-act="close">Volver</button></div>`);return}
+  if(k==='caty'&&S.plan==='esencial'){sheet(`<h2>Pasarte a Glow con Caty</h2><p>Se abre el pago de Glow con Caty (${eur(PRECIO.caty[periodo()])} ${periodo()===1?'al mes':'cada '+periodo()+' meses'}${pruebaCaty()?`, con ${PRUEBA_CATY.dias} días de prueba gratis`:''}). Después, cancela Glow Esencial en «Gestionar o cancelar mi suscripción» para no pagar los dos.</p><div class="stack"><button class="btn" data-act="gopay" data-arg="caty">Continuar al pago</button><button class="btn ghost" data-act="close">Volver</button></div>`);return}
   ACT.gopay(k)},
- async gopay(k){closeSheet();if(promoActiva()){try{await navigator.clipboard.writeText(PROMO.codigo)}catch(e){}}toast(promoActiva()?'Abriendo el pago seguro… (código '+PROMO.codigo+' copiado)':'Abriendo el pago seguro…');track('pago_inicio',k+(periodo()>1?'_'+periodo()+'m':'')+(k==='caty'&&pruebaCaty()?'_prueba':''));await enviaUso();
+ async gopay(k){closeSheet();if(promoActiva()){try{await navigator.clipboard.writeText(PROMO.codigo)}catch(e){}}toast(promoActiva()?'Abriendo el pago seguro… (código '+PROMO.codigo+' copiado)':'Abriendo el pago seguro…');S.pagoPend=Date.now();save();track('pago_inicio',k+(periodo()>1?'_'+periodo()+'m':'')+(k==='caty'&&pruebaCaty()?'_prueba':''));await enviaUso();
   try{const s=await sesion(true);location.href=`${PAY[k][periodo()]}?client_reference_id=${s.uid}&locale=es${promoActiva()?'&prefilled_promo_code='+PROMO.codigo:''}`}
-  catch(e){toast('No pudimos abrir el pago. Inténtalo de nuevo en un momento.')}},
+  catch(e){S.pagoPend=null;save();toast('No pudimos abrir el pago. Inténtalo de nuevo en un momento.')}},
+ freno(k){track('freno',k);
+  if(k==='dudas'||k==='pago_fallo'){sheet(`<h2>${k==='dudas'?'Caty te responde':'Vamos a resolverlo'}</h2><p>${k==='dudas'?'Escríbele por Instagram y te ayuda a decidir.':'Escríbele a Caty por Instagram y te ayuda con el pago. Nunca envíes los datos de tu tarjeta.'}</p><div class="stack"><a class="btn" href="https://ig.me/m/caty.skincare" target="_blank" rel="noopener">Escribir a Caty</a><button class="btn ghost" data-act="close">Cerrar</button></div>`);return}
+  closeSheet();toast('¡Gracias por contárnoslo!')},
+ frenopague(){closeSheet();ACT.sync()},
  periodo(a){S.periodo=+a;save();track('periodo',a);if(!$('#sheet').hidden)plansSheet();else render(true)},
  portal(){window.open(PORTAL,'_blank','noopener');track('portal')},
  opinion(){opinionSheet();track('opinion_abierta')},
@@ -1135,9 +1155,9 @@ async function boot(){
  render();
  if(vuelta){if(C){toast('¡Gracias! Estamos activando tu plan…');esperarPago(vuelta)}else toast('¡Gracias por tu pago! Abre Glow desde donde pagaste para ver tu plan.')}
  else if(S.invPend)canjear(S.invPend);
- else syncPlan().then(async c=>{const ch=await cargarChat();if(c||ch){checkBot();render(true)}});
+ else syncPlan().then(async c=>{const ch=await cargarChat();if(c||ch){checkBot();render(true)}preguntaFreno()});
  track('abrir',instalada()?'instalada':'navegador');
- document.addEventListener('visibilitychange',()=>{if(document.hidden)return;syncPlan().then(async c=>{const ch=await cargarChat();if(checkBot()||c||ch)render(true)})});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;syncPlan().then(async c=>{const ch=await cargarChat();if(checkBot()||c||ch)render(true);preguntaFreno()})});
  addEventListener('appinstalled',()=>track('instalada'));
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
