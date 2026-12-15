@@ -103,7 +103,7 @@
 - [x] 12/12: email «hoy es el último día de tu 20 %» enviado desde el Gmail de Caty a las 2 contactas que no pagaron (la que pagó, excluida).
 - [x] Prueba gratis decidida por Caty (12/12): 3 días, solo en Glow con Caty (mensual y packs de 3 y 6 meses), con tarjeta obligatoria, sin límite de personas, desde el lunes 14/12.
 - [x] App preparada y apagada (`PRUEBA_CATY` en index.html, v1.12.1) y párrafo de la prueba en las condiciones.
-- [ ] Lunes 14/12: añadir la prueba de 3 días a los 3 enlaces de pago de Glow con Caty en Stripe (los mismos enlaces, así el webhook no cambia), activar `PRUEBA_CATY.desde` y publicar. Revisar el aviso de Stripe antes de que termine la prueba.
+- [x] (Hecho el 15/12) Lunes 14/12: añadir la prueba de 3 días a los 3 enlaces de pago de Glow con Caty en Stripe (los mismos enlaces, así el webhook no cambia), activar `PRUEBA_CATY.desde` y publicar. Revisar el aviso de Stripe antes de que termine la prueba.
 
 ## Mejoras del primer informe semanal (15/12, las 5 aprobadas por Caty)
 - [x] Ejemplo: «Haz el tuyo gratis» fijo en todas las pestañas y «Ver un ejemplo» más discreto en la portada (v1.13).
@@ -111,4 +111,5 @@
 - [x] «¿Qué te frenó?» al volver del pago sin terminar (evento anónimo `freno`; `freno_visto` = la vio). Se ve en el panel, en Uso → Pagos.
 - [x] El contador registra también las secciones que avanzan solas (antes faltaban la 2, 3, 5, 6 y parte de la 9: no comparar esas secciones con la primera semana).
 - [x] Webhook preparado para la prueba gratis: un pago `no_payment_required` se guarda como `trialing` y da acceso. Antes quedaba como `incomplete`, sin acceso.
-- [ ] Prueba gratis, en este orden: 1) desplegar el webhook en Supabase, 2) añadir 3 días a los 3 enlaces de Glow con Caty en Stripe, 3) activar `PRUEBA_CATY.desde` y publicar.
+- [x] Prueba gratis encendida (v1.13.1): webhook desplegado en Supabase, 3 días con tarjeta obligatoria en los 3 enlaces de Glow con Caty (mensual, 3 y 6 meses) y `PRUEBA_CATY.desde` activado. Comprobado en las páginas de pago: 0 € hoy. Para apagarla: quitar la prueba en los 3 enlaces y poner `desde:null`.
+- [ ] Caty: decidir si activa en Stripe el recordatorio por email de fin de prueba (ahora apagado; es para toda la cuenta).

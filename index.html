@@ -351,7 +351,7 @@ const DTO={1:0,3:15,6:25};
 const PROMO={codigo:'GLOW20',hasta:Date.parse('2026-12-12T23:59:59+01:00')};
 const promoActiva=()=>Date.now()<=PROMO.hasta;
 /* Prueba gratis de Glow con Caty (mensual y packs, tarjeta obligatoria). Se activa poniendo la fecha cuando el enlace de Stripe ya tenga la prueba. */
-const PRUEBA_CATY={dias:3,desde:null};
+const PRUEBA_CATY={dias:3,desde:Date.parse('2026-12-15T00:00:00+01:00')};
 const pruebaCaty=()=>PRUEBA_CATY.desde!=null&&Date.now()>=PRUEBA_CATY.desde&&!promoActiva();
 const PORTAL='https://billing.stripe.com/p/login/00weVe96SbsU6nR2gx53O00';
 const CUENTA='glow.cuenta'; /* separado de tus datos: «Borrar todo» no te quita el plan */
@@ -379,7 +379,7 @@ async function syncPlan(){
   const cambio=np!==S.plan||nv!==(S.vence||null);S.plan=np;S.vence=nv;save();return cambio;
  }catch(e){return false}}
 const tester=()=>!!S.inv&&!!S.vence&&paid(); /* amiga con invitación activa: nunca ve botones de pago */
-const VER='1.13';
+const VER='1.13.1';
 /* ---------- Contador anónimo de uso ----------
    Solo pasos de la app (nunca respuestas, fotos ni datos de piel). Id aleatorio del móvil, sin cookies. */
 const DISP=(()=>{try{let d=localStorage.getItem('glow.disp');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('glow.disp',d)}return d}catch(e){return 'sin-id'}})();
